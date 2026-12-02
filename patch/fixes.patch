@@ -1,0 +1,1539 @@
+OAEPATCH 1
+FILE App.java
+@ 228 1 a0f9481ea42cacb968dc2a47d446f833784ec1565f90b0bc33206c0058c36a59 1
+|            fatalError((Throwable) e, 57);
+@ 274 1 4380bd127987dd1b36211e1d85c158cabe639bf7737c049e3858874ed5274523 2
+|        // Java SE: a name without a leading "/" is looked up in the class's package (defpackage/), on CLDC it is the jar root.
+|        return resourceClass.getResourceAsStream(str.startsWith("/") ? str : "/" + str);
+@ 292 1 17a0e9f4efc5d7a9ce2945fd54f023d7df4b220bcfd5529f5aa37dbb03602399 0
+@ 296 1 3fd3a5648802529f0a890b2f64b6c2094bc36289262db434789b2dd3988a6b8e 0
+@ 302 2 abfcb144ec9d4fd8682566a0dd8b2ffc3d0a2e9a2bd6d6fbea2014ffbc9b27bb 1
+|            imageBuffer = new byte[imageBufferSize];
+@ 305 1 d789ff6a8e8dbc8662ec68153d4d17a0872c597eb4b7a94f33552af1f6770f85 1
+|            fatalError((Throwable) e, 102);
+@ 307 1 d789ff6a8e8dbc8662ec68153d4d17a0872c597eb4b7a94f33552af1f6770f85 1
+|            fatalError((Throwable) e2, 102);
+@ 319 24 05ede73590381672635a3e537837c487107740e8f1ad181929f510f27433ae57 0
+@ 346 6 85ce99ed23905cc781638794b5e4ddeb1787a64ca0ea7e3b3386b7d816326068 1
+|        Image imageCreateImage = null;
+@ 354 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 1
+|            InputStream inputStream;
+@ 368 3 108d0be44c6f28a61c1af12d320fb9a9a20f0487f1335cc40b02100b9631c9ce 2
+|                inputStream = imageStream;
+|                ResourceReader.skip(inputStream, (imageIndex[(i * 3) + 1] - imageIndex[(currentImageId * 3) + 1]) - imageIndex[(currentImageId * 3) + 2]);
+@ 373 1 eee13a9f1c10dfe5db1ff8d293153916877a08744e80a811da23a87897ca204a 1
+|            ResourceReader.readFully(inputStream, imageBuffer, 0, i2);
+@ 376 3 be2406ae8ca0ffa086b13ffba6286ffd36fd4f4826cc711f8140a45fe08d7210 1
+|                imageCreateImage = Image.createImage(imageBuffer, 0, i2);
+@ 380 2 41eb746897d70dd830767a8312e4adae1b4967506963b157e6b3a15a20bd3291 1
+|                fatalError((Throwable) e, 104);
+@ 383 2 41eb746897d70dd830767a8312e4adae1b4967506963b157e6b3a15a20bd3291 1
+|                fatalError((Throwable) e2, 104);
+@ 386 1 42eed63ca8c12118883a0f6072b9b63db3e2b6feeb856c98a8c728e34a382e0d 0
+@ 388 2 51b89ffffb63c9bf3795a4dab36990f4b3cdc3d1341ba778c1c3b0c7ea691f81 1
+|            fatalError((Throwable) e3, 56);
+@ 391 2 51b89ffffb63c9bf3795a4dab36990f4b3cdc3d1341ba778c1c3b0c7ea691f81 1
+|            fatalError((Throwable) e4, 56);
+@ 394 1 5a543b9a1149bc309ab6696dd0bdab7eb43fd439a005de4bd1dc021331cd71ba 1
+|        return imageCreateImage;
+FILE Entity.java
+@ 3 1 ecee62bc328547cac66aacee6a1b2b19bb35c570d3c1bb5366fedbca2dd21420 0
+@ 11 1 bf8ddd63a09a04acf42643d1955b820f7bf77f6eedc97d8888485c1b76ff08d3 1
+|// Flag bits of Entity.flags seen in code (low 16 bits are the thing index + 1): 65536 removed from the game (mirrored in MapRenderer.thingFlags); 131072 destructible, set by init for monsters, fire and class 10 objects, die acts only while it is set (a monster killed keeps it so that its corpse can be gibbed by a second kill); 262144 the monster is in the awake ring (set by s.addToAwakeRing, cleared by s.addToSleepingRing; createEntities sets it and puts the monster to sleep at once, so monsters start asleep; load clears it and re-places the entity with s.addToAwakeRing(entity, false, false)); 524288 raised by a Shadow (name switches to the second name, "Shadow ..."); 2097152 raised by Kai'Laria; 2621440 = both raised bits, such monsters give no experience; 1048576 linked into a cell list (set by s.linkIntoCell(entity, cellX, cellY), cleared by s.unlinkFromCell(entity)); 4194304 engaged: set on both fighters by Combat.startAttack and by the Mimic's trap (m.java:1411), cleared by the two vanish goals; 8388608 changed since the level was loaded, so it is written in full by save; 16777216 dead (corpse remains); 33554432 stands for a wall line (door or lever, index into MapRenderer.wallData / MapRenderer.wallFlags) instead of a map thing; 134217728 reserved by a raise or devour that is under way. 16842752 /* 0x1010000: removed or dead */ in the jadx output is 16842752 (removed or dead) and 16908288 /* 0x1020000: destructible and dead */ is 16908288 (dead and still destructible).
+@ 482 1 a296da0c1daa0cbb1e625afd3b74dedb5451fb6358312712ef15a68a3c6e0e6a 1
+|                        this.flags |= 16908288 /* 0x1020000: destructible and dead */;
+@ 1239 1 efde3303123c65f88e3f905abce569484b6a746c4708accb50007891bc3d8bf0 0
+@ 1287 1 98bb2c2bb90efdef5f9bc208dcfafce97d43931a03fb760f9d9bfe61c717b416 2
+|            int i3 = 0;
+|            while (i3 < 4) {
+@ 1292 6 52010c272312ee4022d5bf6898457c1284a719ea09a1de44bf281c553d230ef0 1
+|                    break;
+@ 1299 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 1
+|                i3++;
+@ 2101 1 84a350f38ea017e3dc496934f7ff65940cb4638c12fc40eb29c979f9dcac949e 1
+|                if (MapRenderer.thingData[MapRenderer.thingX + thingIndex] == i && MapRenderer.thingData[MapRenderer.thingY + thingIndex] == i2 && (entity3.flags & 16842752 /* 0x1010000: removed or dead */) != 0 && (MapRenderer.thingFlags[thingIndex] & 65536) == 0) {
+@ 2591 1 b35b362fe124f91b69101144377da6a6f5784794eecf94348cce15fade20817f 4
+|            // original bytecode: the first byte read goes to bits 16 to 23, the second to bits 8 to 15 (jadx printed the reads in the opposite order)
+|            byte b = dataInputStream.readByte();
+|            byte b2 = dataInputStream.readByte();
+|            MapRenderer.thingFlags[thingIndex2] = (MapRenderer.thingFlags[thingIndex2] & (-16715521)) | (b2 << 8) | (b << 16);
+@ 2678 1 576bef2e070a7a9d6d641b3e95fc9534e142c3dd2b6d74da88c2341c161bd608 1
+|        if ((this.flags & 16842752 /* 0x1010000: removed or dead */) != 0) {
+FILE EntityDefinitions.java
+@ 39 4 8bd3c651106096a80988f9bd760e97f420e2652528cf481f2a4ccf5a816e5bbd 0
+@ 46 1 2b1c5e4a7942ec046aefa1b80852dd26db01824ce48289960ef0fecbe4a72f6e 0
+@ 82 4 d7699f5571fb5932db04dd7dab0c2c50ea4896a924f85023d7e0d0b2bffa025b 2
+|                for (int i8 = 0; i8 < definitionCount; i8++) {
+|                    {
+@ 118 1 02245b30274d7e017ee25565654029fd68bcaee4d3dd82a654718e5df484fe24 0
+@ 124 1 5b4d6d136e38e3c781d154ef667a19d8bffac259822b9aa9e2a3f4208473f089 1
+|            App.fatalError((Throwable) e, 18);
+FILE Hud.java
+@ 403 6 322c880ad45d9899c6fdfe8ff8ddfed811712c82207bb4938835f8f8eb26c0b4 1
+|        for (int height3 = 0; height3 < i4; height3 += image.getHeight()) {
+@ 410 9 048c894cd202b5dac97e70aac8a8acd1e601dd8b0527ce7f9662f98de2f1f3e5 4
+|            while (width < i3) {
+|                int width2 = image.getWidth();
+|                if (width + width2 > i3) {
+|                    width2 = i3 - width;
+@ 420 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 2
+|                MainCanvas.drawImageRegion(image, 0, height2, width2, height, 0, i + width, i2 + height3);
+|                width += image.getWidth();
+@ 421 1 99ed348597b80be2268cb8ac9e91ad16931cfeeffc32ebead219c72049005f79 0
+FILE Localization.java
+@ 1518 7 35f3e6c75bb09d1d2f2482c85d57cc25c6593405b36e2d2a1206d0cf6b905161 1
+|    // Reads base_<lang>.str. Error 84 when the file is missing. (The original opened it through languageCodes[language].getClass(), i.e. String.class, which only finds the jar's files on CLDC; App.resourceClass works on Java SE too.)
+@ 1527 1 5d22d1cbb5560ce5ada05fe44749bf47aa7b9fa2a735322f61653743ca49ac99 1
+|        String stringsFileName = getStringsFileName();
+@ 1529 1 c071270937a88e87737b62ebc87677bde1720933e7758a5bd469ced7b951e0c3 1
+|            InputStream resourceAsStream = App.resourceClass.getResourceAsStream(new StringBuffer().append("/").append(stringsFileName).toString());
+@ 1535 6 0f98b13270cc013bee8bf9c51c99b5362219b41dee1930968ab49e2ba7d89d3b 1
+|            for (int i = 0; i < strings.length; i++) {
+@ 1544 2 de852c10722c3209b6d87fad9d64e5b6243dea6609df4e0056ed226cb8d14bf2 1
+|                    dataInputStream.readFully(strings[i], 0, shortLittleEndian);
+@ 1549 1 bece98ae757134877070225ab27dbac33f82f34f215332388f37387f75455d6c 0
+@ 1552 1 cfa0dbdb17ef307b98865aa65b4947541cbbc85329b9db5bb92b06ac29d014de 1
+|            App.fatalError((Throwable) e, 84);
+@ 1562 1 641880effc478d7df7fdeacd060cf9ef23e6fe8f7f1cf50b45aaae0b9af2d561 1
+|    // Low byte first (the first readByte is the low byte, the second the high byte).
+@ 1565 1 f75568e988bb281b4f74fd620b2841a7ab572aeb107b58bd2c3eb5864f437c0c 3
+|        byte b = dataInput.readByte();
+|        byte b2 = dataInput.readByte();
+|        return (short) ((b2 << 8) | (b & 255));
+FILE MainCanvas.java
+@ 7 1 c1d63bd66a0cd71146871bf8a0ea906ac507801701b78a07d01c7b15b1a1b789 0
+@ 11 1 9b1b88ba4992d671f7546e0f50d72cf94f5d43246ceb651fac2ad51637a7bf97 1
+|// run() cannot be renamed (it implements Runnable); its bytecode (javap -c m, the decompiled body is missing, see decompile_gaps.md) is the main loop: it clears the screen, then loops while running: sets previousFrameTime = frameTime, frameTime = getElapsedMillis(); in the benchmark adds the timers to profileSums; counts down keyDropFrames (drops the key queue); advances App.gameTime by the frame time except in the states 2 and 7 (and when World.gameTimeFrozen); processKeys (error code 107), World.updateAnimations (108), World.updateMovingBlocks (109) and World.updateScriptThreads (85); then switches on gameState (0 drawSplash, 15 and 9 the text page drawing and, after the last page, finishEndingText or finishIntroText, 17 drawCredits, 18 executes saveRequest, 6 executes loadRequest (World.loadGame) or loadLevel, 2 the menu draw, 7 the dialog (once drawing the world, then drawDialog (m.java:1785)), 4 updateCombat, 8 the password screen, 5 the automap, 13 the death sequence, 3 and 10 the play update, 20 the cinematic: resumes the ScriptThread of World.activeCameraTrack, calls CameraTrack.evaluate(World.cameraKeyIndex, getElapsedMillis() - World.cameraSegmentStart), World.updateLerps, updateView (m.java:3147), and sets the softkeys to Skip once World.cinematicSkipEnabledAt has passed), then, when weaponTrackStale is set, Player.updateWeaponTrack (offset 1404; jadx drops this call too, decompile_gaps.md), then the debug overlays (showStatistics and showLocation text, the statistics lines read from MapRenderer, skipped by jadx), the flush, the 1 ms sleep loop while paused (paused, isFrameReady) and the restart of the music 500 ms after a resume (resumePending). Every part is wrapped in catch (Error / Exception) that calls App.fatalError: 106 (the frame clock, the benchmark sums, the key drop counter and resetClip), 107 (game clock and processKeys), 108, 109 and 85 (updateScriptThreads only), 86 to 100 for the state code (91 loading, with 105 for loadLevel inside it), 101 for the weapon track, overlays, flush, sleep and music restart, 51 for the loop as a whole (then return); 57 (App.fatalError(int), no exception) if loadAllResources fails before the loop. The reconstruction is run() below (merged from fixes/MainCanvas.run.java).
+@ 573 1 c1137bca087f355a4b821d4321db73ed1c622fc7655d2b744c53b25a144ef297 1
+|    public static final Object pauseLock;  // was Integer in the original; Android warns about locking on a value class
+@ 631 2 34cbb781b4e7568c202bce959cb34fce0c523832988822099d1d3414d18b15b6 1
+|    public final void showNotify() {
+@ 768 162 98016321186f8d65ae066f61c92e8a7163c9fe9156a609069067e65b46067365 20
+|    // Hand reconstruction of MainCanvas.run() (obfuscated m.run()), the main game loop that jadx cannot decompile
+|    // ("Method dump skipped", SimplifyVisitor UnsupportedOperationException). Source: javap -p -c -constants on class m of
+|    // in/OrcsAndElves_6280.jar (2152 bytes of code, exception table with 52 rows). Names are the ones of names.mapping /
+|    // src/sources/com/thorstenduval/explorer/*.java. "@NNN" in the comments is the bytecode offset of the block in run().
+|    //
+|    // Merged from the former fixes/MainCanvas.run.java (the extends GameCanvas implements Runnable class provides
+|    // flushGraphics()). Structure is kept faithful to the bytecode (every handler
+|    // pair "Error / Exception" with the same fatalError code is written out as two catch blocks).
+|    //
+|    // The jadx fallbacks only served as raw material: `jadx -m simple` prints a goto/label dump of the whole method (with
+|    // the obfuscated names), `-m fallback` prints raw register code; neither yields structured Java. Everything below was
+|    // checked against the annotated javap listing (see the coverage check in the commit message / README).
+|    //
+|    // Exception table, in the order the JVM searches it (first match wins):
+|    //   42..282 -> 106, 302..346 -> 107, 366..369 -> 108, 389..393 -> 109, 42..416 -> 85 (so only @413 is really 85),
+|    //   one try per state case (86..100, see below), 980..984 -> 105 (inner, inside the 91 range),
+|    //   1928..1932 InterruptedException, 1942..1948 any (the synchronized block),
+|    //   1404..2112 -> 101 (weapon track, overlays, flush, paused loop, music restart), 36..2135 -> 51 (whole loop, then return).
+|
+|    @Override
+@ 931 5 6584208903d84a4ecf681dd86949ffc3f76312119ce875d0ebd172b33abeff87 413
+|        // @0..35: black screen, then resource loading; failure ends the thread with error 57.
+|        setColor(0xFF000000);                                              // @0 ldc -16777216
+|        fillRect(0, 0, screenRect[2], screenRect[3]);                      // @6
+|        if (!App.instance.loadAllResources()) {                            // @21
+|            App.fatalError(57);                                            // @30
+|            return;                                                        // @35
+|        }
+|        try {                                                              // 36..2135 -> 51 (outer, both handlers @2136 / @2144)
+|            while (running) {                                              // @36 getstatic running, ifeq 2135
+|                try {
+|                    try {                                                  // 42..282 -> 106
+|                        // @42 frame clock
+|                        App.previousFrameTime = App.frameTime;
+|                        App.frameTime = App.getElapsedMillis();
+|                        if (benchmarkMode) {                               // @54
+|                            // @60..254 benchmark sums; index: 0 frame, 1 wall, 2 thing, 3 backdrop, 4 traversal,
+|                            // 6/7/8 Hud top/bottom/direction, 9 their sum, 11 blit, 12 flush, 13 flushed, 14 end-start, 10 weapon, 15 overlay
+|                            profiledFrames++;
+|                            profileSums[0] += MapRenderer.frameMillis;
+|                            profileSums[1] += MapRenderer.wallDrawMillis;
+|                            profileSums[2] += MapRenderer.thingPassMillis;
+|                            profileSums[3] += MapRenderer.backdropMillis;
+|                            profileSums[4] += MapRenderer.traversalMillis;
+|                            profileSums[6] += Hud.topLineDrawMs;
+|                            profileSums[7] += Hud.bottomHudDrawMs;
+|                            profileSums[8] += Hud.directionIndicatorDrawMs;
+|                            profileSums[9] += Hud.topLineDrawMs + Hud.bottomHudDrawMs + Hud.directionIndicatorDrawMs;
+|                            profileSums[11] += blitTime;
+|                            profileSums[12] += flushTime;
+|                            profileSums[13] += frameFlushedTime;
+|                            profileSums[14] += frameEndTime - frameStartTime;
+|                            profileSums[10] += Combat.weaponDrawMs;
+|                            profileSums[15] += overlayTime;
+|                        }
+|                        // @255 key queue drop counter
+|                        if (keyDropFrames > 0) {
+|                            keyDropFrames--;
+|                            keyCount = 0;
+|                        }
+|                        // @273
+|                        if (clipActive) {
+|                            resetClip();
+|                        }
+|                    } catch (Error e) {                                    // @285
+|                        App.fatalError(e, 106);
+|                    } catch (Exception e) {                                // @295
+|                        App.fatalError(e, 106);
+|                    }
+|
+|                    try {                                                  // 302..346 -> 107
+|                        frameStartTime = App.getElapsedMillis();           // @302
+|                        // @308 game clock: stands still while frozen, in the menu (2) and in the dialog (7)
+|                        if (!World.gameTimeFrozen && gameState != 2 && gameState != 7) {
+|                            App.gameTime += App.frameTime - App.previousFrameTime;   // @329..340
+|                        }
+|                        processKeys();                                     // @343
+|                    } catch (Error e) {                                    // @349
+|                        App.fatalError(e, 107);
+|                    } catch (Exception e) {                                // @359
+|                        App.fatalError(e, 107);
+|                    }
+|
+|                    try {                                                  // 366..369 -> 108
+|                        World.updateAnimations();                          // @366
+|                    } catch (Error e) {                                    // @372
+|                        App.fatalError(e, 108);
+|                    } catch (Exception e) {                                // @382
+|                        App.fatalError(e, 108);
+|                    }
+|
+|                    try {                                                  // 389..393 -> 109
+|                        World.updateMovingBlocks();                        // @389 returns int, popped
+|                    } catch (Error e) {                                    // @396
+|                        App.fatalError(e, 109);
+|                    } catch (Exception e) {                                // @406
+|                        App.fatalError(e, 109);
+|                    }
+|
+|                    World.updateScriptThreads();                           // @413, only this call is inside the 42..416 -> 85 handlers
+|                } catch (Error e) {                                        // @419
+|                    App.fatalError(e, 85);
+|                } catch (Exception e) {                                    // @429
+|                    App.fatalError(e, 85);
+|                }
+|
+|                // @436 tableswitch on gameState (0..20, default and 1, 11, 12, 14, 16 -> @1404)
+|                switch (gameState) {
+|                case 0:                                                    // @536 splash
+|                    try {
+|                        drawSplash();
+|                    } catch (Error e) {                                    // @542
+|                        App.fatalError(e, 86);
+|                    } catch (Exception e) {                                // @552
+|                        App.fatalError(e, 86);
+|                    }
+|                    break;
+|                case 19:                                                   // @562 error screen
+|                    try {
+|                        drawErrorScreen();
+|                    } catch (Error e) {                                    // @568
+|                        App.fatalError(e, 87);
+|                    } catch (Exception e) {                                // @578
+|                        App.fatalError(e, 87);
+|                    }
+|                    break;
+|                case 15:                                                   // @588 ending text
+|                    try {
+|                        drawTextPage();
+|                        if (textPage >= textPageCount) {                   // @591 if_icmplt
+|                            finishEndingText();
+|                        }
+|                    } catch (Error e) {                                    // @606
+|                        App.fatalError(e, 88);
+|                    } catch (Exception e) {                                // @616
+|                        App.fatalError(e, 88);
+|                    }
+|                    break;
+|                case 17:                                                   // @626 credits
+|                    try {
+|                        drawCredits();
+|                    } catch (Error e) {                                    // @632
+|                        App.fatalError(e, 89);
+|                    } catch (Exception e) {                                // @642
+|                        App.fatalError(e, 89);
+|                    }
+|                    break;
+|                case 18:                                                   // @652 saving
+|                    try {
+|                        if ((saveRequest & 2) != 0 || (saveRequest & 1) != 0) {      // @652..665
+|                            if ((saveRequest & 8) != 0) {                  // @668
+|                                if (World.pendingPlacement != 0) {         // @677
+|                                    int x = 32 + ((World.pendingPlacement & 31) << 6);                 // @683
+|                                    int y = 32 + (((World.pendingPlacement >> 5) & 31) << 6);          // @696
+|                                    int angle = Util.facingCodeToAngle((World.pendingPlacement >> 10) & 255);   // @711
+|                                    World.saveGame(previousLevel, currentLevel, x, y, angle, x, y, saveRequest); // @725..739
+|                                } else {
+|                                    World.saveGame(previousLevel, currentLevel, 0, 0, 0, 0, 0, saveRequest);     // @745..759
+|                                }
+|                            } else if ((saveRequest & 16) != 0) {          // @765
+|                                int x = 32 + ((World.pendingPlacement & 31) << 6);                     // @774
+|                                int y = 32 + (((World.pendingPlacement >> 5) & 31) << 6);              // @787
+|                                int angle = Util.facingCodeToAngle((World.pendingPlacement >> 10) & 255);       // @802
+|                                World.saveGame(currentLevel, MenuBuilder.pendingLevel, x, y, angle, x, y, saveRequest);  // @816..830
+|                            } else {                                       // @836
+|                                World.saveGame(currentLevel, currentLevel, playerX, playerY, playerAngle, previousX, previousY, saveRequest);
+|                            }
+|                            Hud.showMessage(Localization.strGameSaved());  // @863
+|                        }
+|                        if ((saveRequest & 4) != 0) {                      // @869
+|                            returnToMainMenu(false);                       // @877
+|                        } else if ((saveRequest & 8) != 0) {               // @884
+|                            loadingMessage.setLength(0);                   // @893
+|                            loadingMessage.append(World.levelNames[currentLevel - 1]);   // @900..912 (append(Object) in the bytecode: see UNVERIFIED 1)
+|                            setGameState(6);                               // @916
+|                        } else if ((saveRequest & 16) != 0) {              // @924
+|                            MenuScreens.showScreen(13);                    // @933
+|                        } else {
+|                            setGameState(3);                               // @941
+|                        }
+|                        saveRequest = 0;                                   // @945
+|                    } catch (Error e) {                                    // @952
+|                        App.fatalError(e, 90);
+|                    } catch (Exception e) {                                // @962
+|                        App.fatalError(e, 90);
+|                    }
+|                    break;
+|                case 6:                                                    // @972 loading a level or a saved game
+|                    try {                                                  // 972..1012 and 1015..1032 -> 91
+|                        if (loadRequest == 0) {                            // @972
+|                            boolean loaded = false;                        // @978
+|                            try {                                          // 980..984 -> 105
+|                                loaded = loadLevel();                      // @980
+|                            } catch (Error e) {                            // @987
+|                                App.fatalError(e, 105);
+|                            } catch (Exception e) {                        // @997
+|                                App.fatalError(e, 105);
+|                            }
+|                            if (!loaded) {                                 // @1004 ifne 1032
+|                                flushGraphics();                           // @1008 (invokevirtual GameCanvas.flushGraphics)
+|                                continue;                                  // @1012 goto 36: next frame, skips the weapon track, overlays and the flush below
+|                            }
+|                        } else {                                           // @1015
+|                            World.loadGame(loadRequest);                   // @1018 result popped
+|                            Hud.showMessage(Localization.strGameLoaded()); // @1022
+|                            loadRequest = 0;                               // @1028
+|                        }
+|                    } catch (Error e) {                                    // @1035
+|                        App.fatalError(e, 91);
+|                    } catch (Exception e) {                                // @1045
+|                        App.fatalError(e, 91);
+|                    }
+|                    break;
+|                case 2:                                                    // @1055 menu
+|                    try {
+|                        drawMenuScreen();
+|                    } catch (Error e) {                                    // @1061
+|                        App.fatalError(e, 92);
+|                    } catch (Exception e) {                                // @1071
+|                        App.fatalError(e, 92);
+|                    }
+|                    break;
+|                case 9:                                                    // @1081 intro text
+|                    try {
+|                        drawTextPage();
+|                        if (textPage >= textPageCount) {                   // @1084
+|                            finishIntroText();
+|                        }
+|                    } catch (Error e) {                                    // @1099
+|                        App.fatalError(e, 93);
+|                    } catch (Exception e) {                                // @1109
+|                        App.fatalError(e, 93);
+|                    }
+|                    break;
+|                case 4:                                                    // @1119 combat
+|                    try {
+|                        updateCombat();
+|                    } catch (Error e) {                                    // @1125
+|                        App.fatalError(e, 94);
+|                    } catch (Exception e) {                                // @1135
+|                        App.fatalError(e, 94);
+|                    }
+|                    break;
+|                case 8:                                                    // @1145 password entry
+|                    try {
+|                        updatePasswordScreen();
+|                    } catch (Error e) {                                    // @1151
+|                        App.fatalError(e, 95);
+|                    } catch (Exception e) {                                // @1161
+|                        App.fatalError(e, 95);
+|                    }
+|                    break;
+|                case 7:                                                    // @1171 dialog
+|                    try {
+|                        if (stateFlags[0] == 0) {                          // @1171 draw the world once under the dialog
+|                            stateFlags[0] = 1;                             // @1179 iastore, int[]
+|                            updateView();                                  // @1185
+|                        }
+|                        if (!World.isCinematic()) {                        // @1188
+|                            Particles.render(true);                        // @1194
+|                            Hud.draw(3);                                   // @1198
+|                        } else if (dialogKind == 1) {                      // @1205
+|                            Hud.draw(3);                                   // @1212
+|                        } else {
+|                            Hud.draw(1);                                   // @1219
+|                        }
+|                        drawDialog();                                      // @1223
+|                    } catch (Error e) {                                    // @1229
+|                        App.fatalError(e, 96);
+|                    } catch (Exception e) {                                // @1239
+|                        App.fatalError(e, 96);
+|                    }
+|                    break;
+|                case 5:                                                    // @1249 automap
+|                    try {
+|                        updateAutomap();
+|                    } catch (Error e) {                                    // @1255
+|                        App.fatalError(e, 97);
+|                    } catch (Exception e) {                                // @1265
+|                        App.fatalError(e, 97);
+|                    }
+|                    break;
+|                case 13:                                                   // @1275 death
+|                    try {
+|                        updateDeathScreen();
+|                    } catch (Error e) {                                    // @1281
+|                        App.fatalError(e, 98);
+|                    } catch (Exception e) {                                // @1291
+|                        App.fatalError(e, 98);
+|                    }
+|                    break;
+|                case 3:                                                    // @1301 normal play (also state 10, same target)
+|                case 10:
+|                    try {
+|                        updatePlay();
+|                    } catch (Error e) {                                    // @1307
+|                        App.fatalError(e, 99);
+|                    } catch (Exception e) {                                // @1317
+|                        App.fatalError(e, 99);
+|                    }
+|                    break;
+|                case 20:                                                   // @1327 camera cinematic
+|                    try {
+|                        World.activeCameraTrack.thread.resumeIfDue(App.frameTime);      // @1327..1339 result popped
+|                        World.activeCameraTrack.evaluate(World.cameraKeyIndex, App.getElapsedMillis() - World.cameraSegmentStart);   // @1340..1353 (the call jadx drops)
+|                        World.updateLerps();                               // @1356
+|                        updateView();                                      // @1359
+|                        if (App.frameTime > World.cinematicSkipEnabledAt) {   // @1362 if_icmple 1381
+|                            setSoftkeys(null, Localization.strSkip());     // @1371..1375
+|                        } else {
+|                            clearSoftkeyBar();                             // @1381
+|                        }
+|                    } catch (Error e) {                                    // @1387
+|                        App.fatalError(e, 100);
+|                    } catch (Exception e) {                                // @1397
+|                        App.fatalError(e, 100);
+|                    }
+|                    break;
+|                default:                                                   // 1, 11, 12, 14, 16: nothing (@1404)
+|                    break;
+|                }
+|
+|                try {                                                      // 1404..2112 -> 101
+|                    // @1404 (call that jadx drops; the flag is cleared by updateWeaponTrack itself)
+|                    if (weaponTrackStale) {
+|                        Player.updateWeaponTrack();                        // @1410
+|                    }
+|                    if (gameState != 2) {                                  // @1413 the menu has no overlays
+|                        if (showStatistics) {                              // @1420
+|                            int renderMs = renderEndTime - renderStartTime;                                      // @1426
+|                            int hudMs = Hud.bottomHudDrawMs + Hud.topLineDrawMs + Hud.directionIndicatorDrawMs;  // @1434
+|                            int frameMs = App.getElapsedMillis() - frameStartTime;                               // @1446
+|                            if (lastRenderFrameTime == App.frameTime) {    // @1454
+|                                renderStartTime = 0;                       // @1463 (dup, putstatic twice)
+|                                renderEndTime = 0;
+|                                lastRenderMs = renderMs;                   // @1471
+|                                lastHudMs = hudMs;                         // @1475
+|                                lastFrameMs = frameMs;                     // @1479
+|                            }
+|                            int unused4 = 0;                               // @1483 istore 4, never read (dead store in the original)
+|                            TextFormatter.setTemplate("ms: %1/%2/%3/%4");  // @1486
+|                            TextFormatter.addArg(lastRenderMs);
+|                            TextFormatter.addArg(lastHudMs);
+|                            TextFormatter.addArg(blitTime);
+|                            TextFormatter.addArg(lastFrameMs);
+|                            drawString(TextFormatter.formatToString(), 0, 17, 0);      // @1516..1523
+|                            TextFormatter.setTemplate("li: %1/%2/%3");     // @1526
+|                            TextFormatter.addArg(MapRenderer.wallsDrawn);
+|                            TextFormatter.addArg(MapRenderer.wallLinesTested);
+|                            TextFormatter.addArg(MapRenderer.wallCount);
+|                            TextFormatter.formatToString();                // @1550 result popped (the original formats twice, the first result is discarded)
+|                            drawString(TextFormatter.formatToString(), 0, 32, 0);      // @1554..1561
+|                            TextFormatter.setTemplate("ml: %1/%2/%3");     // @1564
+|                            TextFormatter.addArg(MapRenderer.dynamicWallsDrawn);
+|                            TextFormatter.addArg(MapRenderer.dynamicLinesTested);
+|                            TextFormatter.addArg(MapRenderer.dynamicLineCount);
+|                            drawString(TextFormatter.formatToString(), 0, 47, 0);      // @1588..1595
+|                            TextFormatter.setTemplate("sp: %1/%2/%3");     // @1598
+|                            TextFormatter.addArg(MapRenderer.shapeSegmentsDrawn);
+|                            TextFormatter.addArg(MapRenderer.thingsDrawn);
+|                            TextFormatter.addArg(MapRenderer.mapThingCount);
+|                            drawString(TextFormatter.formatToString(), 0, 62, 0);      // @1622..1629
+|                            TextFormatter.setTemplate("nd: %1/%2");        // @1632
+|                            TextFormatter.addArg(MapRenderer.leavesVisited);
+|                            TextFormatter.addArg(MapRenderer.nodeCount);
+|                            drawString(TextFormatter.formatToString(), 0, 77, 0);      // @1650..1657
+|                            TextFormatter.setTemplate("mem: %1");          // @1660
+|                            TextFormatter.addArg(App.getFreeMemory());
+|                            drawString(TextFormatter.formatToString(), 0, 92, 0);      // @1672..1679
+|                        } else if (showLocation && gameState != 5) {       // @1685, @1691
+|                            TextFormatter.setTemplate("%1 %2 %3");         // @1698
+|                            TextFormatter.addArg(cameraX >> 6);            // @1704
+|                            TextFormatter.addArg(cameraY >> 6);            // @1713
+|                            switch (cameraAngle & 255) {                   // @1722 lookupswitch
+|                            case 0:   TextFormatter.addArg(Localization.strE());  break;   // @1813
+|                            case 32:  TextFormatter.addArg(Localization.strNE()); break;   // @1840
+|                            case 64:  TextFormatter.addArg(Localization.strN());  break;   // @1804
+|                            case 96:  TextFormatter.addArg(Localization.strNW()); break;   // @1849
+|                            case 128: TextFormatter.addArg(Localization.strW());  break;   // @1831
+|                            case 160: TextFormatter.addArg(Localization.strSW()); break;   // @1867
+|                            case 192: TextFormatter.addArg(Localization.strS());  break;   // @1822
+|                            case 224: TextFormatter.addArg(Localization.strSE()); break;   // @1858
+|                            default:  TextFormatter.addArg("**");                 break;   // @1876
+|                            }
+|                            int unused1 = 0;                               // @1882 istore_1, never read (dead store)
+|                            drawString(TextFormatter.formatToString(), 0, 49, 0);      // @1884..1891
+|                        }
+|                    }
+|                    // @1894 flush
+|                    frameEndTime = App.getElapsedMillis();
+|                    flushTime = App.getElapsedMillis();                    // @1900
+|                    flushGraphics();                                       // @1906
+|                    flushTime = App.getElapsedMillis() - flushTime;        // @1910..1917
+|                    frameFlushedTime = App.getElapsedMillis();             // @1920
+|                    // @1926..1975 paused loop: sleeps at least 1 ms per frame, as long as paused or the next frame is not due
+|                    boolean isPaused = false;
+|                    do {
+|                        try {
+|                            Thread.sleep(1L);                              // @1928 (InterruptedException ignored, @1935 pop)
+|                        } catch (InterruptedException e) {
+|                        }
+|                        synchronized (pauseLock) {                         // @1936..1957 (monitor released by the "any" handler)
+|                            isPaused = paused;                             // @1942
+|                        }
+|                    } while (isPaused || !isFrameReady());                 // @1958 ifne 1928, @1962 ifeq 1928
+|                    frameFlushedTime = App.getElapsedMillis() - frameFlushedTime;   // @1968..1975 time spent waiting
+|                    // @1978 music restart 500 ms after a resume
+|                    if (resumePending && System.currentTimeMillis() - resumeTime >= 500L) {   // @1984..1995 lcmp, iflt
+|                        resumePending = false;                             // @1998
+|                        if (gameState == 2) {                              // @2002
+|                            if (MenuScreens.screenId == 61 || (MenuScreens.screenId >= 1 && MenuScreens.screenId <= 12)) {   // @2009..2029
+|                                MusicPlayer.playWithFlags(10, 1);          // @2032
+|                            } else if (MenuScreens.screenId == 13 || MenuScreens.screenId == 15) {   // @2041..2054
+|                                MusicPlayer.playOnceViaFlags(9);           // @2057
+|                            }
+|                        } else if (gameState == 15 || gameState == 9) {    // @2065..2078
+|                            MusicPlayer.playWithFlags(10, 1);              // @2081
+|                        } else if (gameState == 17 && MenuScreens.screenId != 23) {   // @2090..2103
+|                            MusicPlayer.playWithFlags(10, 1);              // @2106
+|                        }
+|                    }
+|                } catch (Error e) {                                        // @2115
+|                    App.fatalError(e, 101);
+|                } catch (Exception e) {                                    // @2125
+|                    App.fatalError(e, 101);
+|                }
+|            }                                                              // @2112 goto 36; @2135 return
+|        } catch (Error e) {                                                // @2136
+|            App.fatalError(e, 51);
+|            return;                                                        // @2143
+|        } catch (Exception e) {                                            // @2144
+|            App.fatalError(e, 51);
+|            return;                                                        // @2151
+|        }
+@ 938 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 13
+|    // Notes (nothing here is a guess about behaviour; every statement was checked against the bytecode and compiled, see below):
+|    // 1. loadingMessage.append(World.levelNames[currentLevel - 1]) (@900..912): World.levelNames is a StringBuffer[] and the
+|    //    bytecode calls append(Object); CLDC's StringBuffer has no append(StringBuffer). Same behaviour on Java SE.
+|    // 2. The dead stores (unused4 @1483, unused1 @1882) and the discarded first formatToString @1550 are exactly what the
+|    //    bytecode does; they can be dropped when cleaning up. The locals 1..4 of the bytecode are reused for unrelated
+|    //    variables (saved x/y/angle, the statistics ints, the paused flag, the catch parameter); here each has its own name.
+|    // 3. State 6 with no finished level load (@1004..1012): flushGraphics() and straight back to the loop top (@36), skipping
+|    //    the weapon track update, the overlays, the 1 ms paused loop and the music restart for that frame.
+|    // 4. The pauseLock is an Integer (World/MainCanvas: `new Integer(0)`), so javac warns about synchronizing on a
+|    //    value-based class; harmless.
+|    // UNVERIFIED: none of the control flow. Only the choice of source-level shape is mine (for example if/else-if chains
+|    // for the music restart, a do/while for the paused loop); the bytecode offsets in the comments show where each part is.
+|
+@ 1274 8 c54fc9640cca7ad22c85039500f85d02f64071ebaa19adc9759f36f00ad0c439 4
+|        } catch (IllegalArgumentException unused) {
+|        }
+|        if (i2 == -7) {
+|            return 5;
+@ 1283 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 4
+|        if (i2 == -6) {
+|            return 7;
+|        }
+|        return i2 == -8 ? 15 : 0;
+@ 1526 1 46e9c2c8bf2e6653c02d29c67eae2e5ab652546197cdfc26b02d201deb7da46d 1
+|            // jadx wrote the increment before the store; the bytecode (m.f, offsets 36-52) is passwordInput[len++] = ..., the store comes first.
+@ 1528 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 1
+|            iNulTerminatedLength++;
+@ 2415 32 e07f251628f7c0aa444dc2d783e80d64da5425d4e4d8cf66b8cb56a9febc4e48 1
+|    // Per-frame update of normal play (states 3 and 10; updatePasswordScreen also calls it), m.java:2062-2157. With onlyRenderMode it only runs updateBenchmark. Otherwise: when the mishap status (Player.statusEffects[0]) is above 0 and more than 1500 ms have passed since World.lastTurnTime, World.touchCell(playerX, playerY, false) and World.endPlayerTurn run (the player loses the turn); health <= 0 calls Player.die and returns; Hud.isBoxedMessageTimeUp sets redrawRequested; with no sliding animation (World.movingAnimationCount == 0), monsterPhase != 0 and no visible block moving it runs World.finishHiddenBlocks and World.advanceMonsterTurn; then Player.updateWandPrompt, World.updateLerps, Particles.clear while the camera is not at the player, updateView (and nothing more in the states 6 and 18), Particles.render(true), Hud.draw(3) unless a cinematic runs and, in state 3, showQueuedMessage. The four consecutive try blocks report App.fatalError codes 110 (onlyRenderMode and the mishap turn), 111, 112 and 113.
+@ 2449 9 47b48ac2431225ca629a83eef2d6bdb0e24525549678eac8a962f1e9bb718338 0
+@ 2463 5 11927ffd09f3ffb9cac82692a43881e70e6f7c7996f2a4b7fcf5fd6106f70922 2
+|            if (Player.statusEffects[0] > 0 && App.frameTime - World.lastTurnTime > 1500) {
+|                World.touchCell(playerX, playerY, false);
+@ 2469 1 5713d2328b3f723fc9dd9b96a38041daf50a3f5f9f6b161e7401adeb9a2540f6 0
+@ 2471 64 a4f61d840937a79e0ad8e42d0547f0b38da6c47b68a26f04f1432a877175c1b7 9
+|        } catch (Error e) {
+|            App.fatalError(e, 110);
+|        } catch (Exception e2) {
+|            App.fatalError(e2, 110);
+|        }
+|        try {
+|            if (Player.stats.health <= 0) {
+|                Player.die();
+|                return;
+@ 2536 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 38
+|            if (Hud.isBoxedMessageTimeUp()) {
+|                redrawRequested = true;
+|            }
+|            if (World.movingAnimationCount == 0 && World.monsterPhase != 0 && World.noVisibleBlocksMoving()) {
+|                World.finishHiddenBlocks();
+|                World.advanceMonsterTurn();
+|            }
+|        } catch (Error e3) {
+|            App.fatalError(e3, 111);
+|        } catch (Exception e4) {
+|            App.fatalError(e4, 111);
+|        }
+|        try {
+|            Player.updateWandPrompt();
+|            World.updateLerps();
+|            if (cameraX != playerX || cameraY != playerY || cameraAngle != playerAngle) {
+|                Particles.clear();
+|            }
+|            updateView();
+|            if (gameState == 6 || gameState == 18) {
+|                return;
+|            }
+|            Particles.render(true);
+|        } catch (Error e5) {
+|            App.fatalError(e5, 112);
+|        } catch (Exception e6) {
+|            App.fatalError(e6, 112);
+|        }
+|        try {
+|            if (!World.isCinematic()) {
+|                Hud.draw(3);
+|            }
+|            if (gameState != 3) {
+|                return;
+|            }
+|            if (!World.isCinematic() && gameState == 3) {
+|                showQueuedMessage();
+|            }
+@ 2537 2 5146a34254edffce626a052ad9375f7c38ece4534b6344818a3e1ac82bac9ed6 1
+|            App.fatalError(e7, 113);
+@ 2540 2 2c92c5890c60825a1d7be309a5db77e7c8c02f1fe5e1cb06f02dfec11ff9a8fc 1
+|            App.fatalError(e8, 113);
+@ 2646 33 3e779606341f194b8cb40f35d8a020b962b57c129cf0b73b56dd45d20ef3e77b 0
+@ 2724 3 489d07538f581906c4ba03bb3236c579cf9eb68a2e9033d2c884407d42de63e0 1
+|                    switch (i13) {
+@ 2728 1 a2a41271a753bb6c543c924ec74c0e049d4e2c298ff67a989e9be3fb92443761 0
+@ 2732 1 c57c674a4f87a7ce3ee94801e66d7ee05bd91a0136fc952e9c0c4a58f4abd905 0
+@ 2736 1 870d64a571464b669cd27edeba64240b3e81cd58873b1751f53d91b51f782a94 0
+@ 2740 1 8830a8990fe2614a2464d60c9044239b7de4e7fe61155b587969820534f3fa9b 0
+@ 2744 1 7a36dcc393c86898398d56ff317915537b6f1b8a5d2ba4f495b0399b3476d963 0
+@ 2751 1 f963dea1ec5ffc5b4bb061dd5949e046fa9b6616053e6f60c7e4829857777f90 0
+@ 2757 1 f963dea1ec5ffc5b4bb061dd5949e046fa9b6616053e6f60c7e4829857777f90 0
+@ 2764 1 bd967c877e189adbb7bb60cce5a670df26262715426cdc134aabf566edc49c8b 0
+@ 2771 1 dbe7f0bdc7e2a9aa370f85b127479e22ce5c2a2431888f8e3cb53e5927e7536b 0
+@ 2778 1 de90d72abe0373561468f986b6585b6ac007b8b72a5aaad473f7befcceba9645 0
+@ 2782 1 909f8072b044e9b83bf9f177a68871a8eb055f544791e02cc11493ec21b40a6e 0
+@ 2789 1 950bdf20406ebc889842b092535424a58dd8879e396ce2335a65f35f34f5de28 0
+@ 2794 1 a47ba44e9bfc2d5b90178302f514ce868301554e643bb4903e96ad7396b05724 0
+@ 2798 1 d5b2256fb7951e80389b5ee38d2c3c540e138b27d7ca8abe753280f0710d1839 0
+@ 2805 1 92c6fe15e69e364196897c71c8050738edca8908423770f818495df7173e6211 0
+@ 2810 1 92c6fe15e69e364196897c71c8050738edca8908423770f818495df7173e6211 0
+@ 2816 1 92c6fe15e69e364196897c71c8050738edca8908423770f818495df7173e6211 0
+@ 2820 1 744c97f4aec880cba64326dcf1c8263c4d9277eb855e1873cab01ec66c106961 0
+@ 2828 1 6cbbc276cd274ba7f6f856308590b93f764146c9f06b07624c2e405618b2c5eb 0
+@ 2836 1 8fa7ac2c6028ed5c385a874722408f75afb957be6368b9ab375c07b7d0c4a1b7 0
+@ 2840 1 6212b375544fef0a35d38c2331c558e9b5b2b66478555e4d1e684bae65bfce1f 0
+@ 2845 1 e73fea103ceb3924df6897a2d951e1ae90ca10a758d696e2a9592cd69099f33b 0
+@ 2852 1 56b84f545c8c65a5d7bd7f62ea80982921bbfbf44e15542d3d77452e6ba0bdbd 0
+@ 2857 1 56b84f545c8c65a5d7bd7f62ea80982921bbfbf44e15542d3d77452e6ba0bdbd 0
+@ 2862 1 56b84f545c8c65a5d7bd7f62ea80982921bbfbf44e15542d3d77452e6ba0bdbd 0
+@ 2866 1 03f2a79dd016d81ab15125c3b3557f54798397c5695ab5f0947024bfbb62036c 0
+@ 2874 1 ad6843f0d565ad43e44462ef13b3695782c0fda2b5fb32737e631244f1e94619 0
+@ 2879 1 1da5eece36262834e0aa3dd58568392502911de9b2675b5c6484b21867c29e44 0
+@ 2884 3 a7e9c120ad300f417d9ede6c31bd2df07448c04882a53e421da2cf4d15b58f28 1
+|                        drawImageRegion(fontImage, (i13 & 15) * 12, ((i13 & 240) >> 4) * 15, 12, 15, 0, i2, i3, 0);
+@ 2888 2 3b5ac328707df3bccd49f2759ef402e05346440d278aeba7b5f1a4c20dbbc682 1
+|                            drawImageRegion(fontImage, (i14 & 15) * 12, ((i14 & 240) >> 4) * 15, 12, 15, 0, i2, i3, 0);
+@ 2892 1 cb3ffdc0a7c062e321ffdf0893138ccf44f4a90e0354a13103be9b943a40ecd1 1
+|                        App.fatalError(e, 6);
+@ 2955 6 1ddfba90d525998c1d8bcdacec48090806bff361f6690bd2237bb4d680cc8a84 2
+|                        while (i18 < i9) {
+|                            if ((i18 & 1) != 0) {
+@ 2966 7 f80d1d4eb4c3713b1c9ea4372dae1308aab7cdaa9c600dc9a4519a769e3db107 3
+|                            while (i20 < i9) {
+|                                if (i20 + i18 >= i9 - 1) {
+|                                    fillRect(i10 + (i9 * i15) + i20, i11 + (i9 * i14) + i18, i17, i17);
+@ 2974 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 1
+|                                i20 += i17;
+@ 2975 1 bea69ab0197da6948264afbd8faecd073ebcdea10020c691aaf770f672c6783a 1
+|                            i18 += i17;
+@ 2983 14 87094345a3b44523bf338fb3429e38ede21c36dad34bc8343a30f1fcc8fc729e 10
+|                    while (entity != null) {
+|                        if (z2 && entity.definition.entityClass == 3) {
+|                            setColor(-13387008);
+|                            fillRect(i10 + (i9 * i15) + (i9 / 4), i11 + (i9 * i14) + (i9 / 4), i9 / 2, i9 / 2);
+|                        } else if (z2 && (entity.definition.entityClass == 7 || entity.definition.entityClass == 4)) {
+|                            setColor(-8947849);
+|                            fillRect(i10 + (i9 * i15) + (i9 / 4), i11 + (i9 * i14) + (i9 / 4), i9 / 2, i9 / 2);
+|                        } else if (z2 && entity.definition.entityClass == 15) {
+|                            setColor(-13359106);
+|                            fillRect(i10 + (i9 * i15), i11 + (i9 * i14), i9, i9);
+@ 2998 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 1
+|                        entity = entity.nextInCell;
+@ 3953 1 1548e9516488684f64974e96b9b6093ca8ada4eb9ffa15f827f40486be9d97e8 1
+|        pauseLock = new Object();
+FILE MapRenderer.java
+@ 3 1 ecee62bc328547cac66aacee6a1b2b19bb35c570d3c1bb5366fedbca2dd21420 0
+@ 898 5 6610263a9fa9c17a1ffdf3975972a09ea110fe71c25886321f2d1427144bd609 0
+@ 906 1 f62d3a7255f00aabd78d90e3e752911bcf355c6c470372a2e0fbf2f44b57eec3 0
+@ 908 2 6a6f073e411affdf05f4ef4cb989823802e9ee37677fb8fe37061bcffe43eae4 2
+|            InputStream inputStreamOpenResource = App.openResource("/palettes.bin");
+|            ResourceReader.fillBuffer(inputStreamOpenResource, 2);
+@ 912 1 3f8a13395ae304b53503071f54d64b304e2d474830fae5ccbeb86c35df02ba0d 1
+|            inputStreamOpenResource.close();
+@ 914 2 e19eb22804dfe768eec2f2b060332b6d1a67cf40458c3497e9d437f6db409646 1
+|            paletteColors = new int[paletteCount * 16];
+@ 917 1 0287301f55dd912ddd02143ea6392bc61de9cab2ef33de7d21a1890a87d01659 1
+|                inputStreamOpenResource = App.openResource("/palettes.bin");
+@ 930 2 4f31e4f9d2903f852ae76bb15b2d629c866b3d6fab1167b8c1ddbd156bf6bcbf 1
+|                inputStreamOpenResource.close();
+@ 934 1 f3f1b6ea29886a6549c76c723c81133cd2ea7f946e8d422a914c8075878520d9 1
+|                App.fatalError((Throwable) e, 59);
+@ 938 1 9eacbe6f56e6d526b23ff38ac36f8079d02a9cda3117cdf87e8e1e3f87a647af 1
+|            App.fatalError((Throwable) e2, 59);
+@ 1063 1 af84f62024f0dda7eee21770707ab4b7b6d71e3df7beb5256210d4f4ae6d7445 0
+@ 1067 1 67001b14c5acb3389fb09ae9beac21433c7f0a402695814a9dc14764fb2be787 0
+@ 1147 1 1179f8103a35e967ada375d10b700c9f94c00bf1e477579280a35448b4d0dda3 1
+|            App.fatalError((Throwable) e, 58);
+@ 1210 1 b4b54a1f9b6dbb94b7a53730ebd2079620c4061b1a749b0e28bd9ae3c3829b2b 0
+@ 1214 2 cc4f549499b903961325302d2d6261d8928ee2d1e8f305aec33028ab1a8ba6d2 1
+|        if (levelNumber == 0) {
+@ 1221 1 528aee2c6e67d91fe3835746eea4fa26f3ffbed465195cbf43d48a019fafe134 1
+|            App.fatalError((Throwable) e, 67);
+@ 2160 1 cb8ff7524daf474930406bf8a374c8637a81cc2daeb36eb6ae481dee15a7d634 1
+|                if (entity != null && ((entity.flags & 16842752 /* 0x1010000: removed or dead */) != 0 || i8 == 141)) {
+@ 2211 2 dfe1ef825582c476095da08c98f21a3371e5cc2c9f72a411cc94dc52913f4776 2
+|        int drawX = thingData[thingX + i];
+|        int drawY = thingData[thingY + i];
+@ 2233 1 cf873f38822e0b9594420e56c4e52e9542597060aa914924f1ac689e471d6d0d 1
+|                if ((entity.flags & 17104896 /* 0x1050000: removed, in the awake ring or dead */) == 0 && (monsterState.flags & 8) == 0 && !Player.debugNoClip && !World.disableAI) {
+@ 2270 2 8a5a2b1fbce571b2bfbf28a36a51144094353bce151c3a1bc8b6e63daa88a224 2
+|                    drawX += 7 - (App.randomByte() & 7);
+|                    drawY += 7 - (App.randomByte() & 7);
+@ 2287 1 eedb435b60c66ac5465ef56108831fa53dddef4d3fa75fa20b3cf8d0b6eb70a7 1
+|            drawSprite(drawX, drawY, i5, wallTypeMapping[i4], i6, i3, s, i7, i8);
+@ 2291 1 c6a0a4b55362ac114d9bae1c65740f73eaeda4b13e82665c52de75c56f428c28 1
+|            drawSprite(drawX, drawY, i5, spriteTypeMapping[118], i6, i3, s, 81920, i8);
+@ 2312 2 72e3ba116e9c10c1d9f6dc2df3551cce0072fba41ecc547428459a14ee603676 2
+|            drawSprite(drawX, drawY, i5, spriteTypeMapping[141], i6, i3, 0, i7, i8);
+|            drawSprite(drawX, drawY, i5 + i12, spriteTypeMapping[i4], i6, i3, 0, i7, i8);
+@ 2321 2 3967fa615f18e6268c1d37a30df1616632f1b5ca88c4702dc65d33c9d43ab26c 2
+|                    drawX -= (8 * i14) >> 16;
+|                    drawY += (8 * i13) >> 16;
+@ 2324 2 eea6ae51b9c3b5879958a86976d36c49d75f526887f161179c21ad6284bb6c41 2
+|                    drawX -= (16 * i14) >> 16;
+|                    drawY += (16 * i13) >> 16;
+@ 2329 1 6f5fc27b4b4db58baafc8e755439b9581111a5c42bfb4242c28e8e9fe437796f 1
+|                    drawSprite(drawX, drawY, i5 + 50, spriteTypeMapping[243], 0, i3, 4, 32768, i8);
+@ 2331 1 d748e8b289dab6d15840076745fa36882db9f4fa6aa51e39df4f552692bfb4bc 1
+|                    drawSprite(drawX, drawY, i5, spriteTypeMapping[i4], 9, i3, 4, i7, i8);
+@ 2334 1 7073bf2386914a25b91c7a4dbfb359c8d794a69a35f12bb5cddc98700f6e8fc4 1
+|                drawSprite(drawX, drawY, i5 + 8, spriteTypeMapping[i4], 9, i3, 4, i7, i8);
+@ 2337 1 091aa923902efefa610e25ab46c40a89971685a60b3fa26e06a1d87b5a1efd5e 1
+|                drawSprite(drawX, drawY, i5 - 8, spriteTypeMapping[233], 0, i3, 4, 98304, i8 & (-9));
+@ 2340 1 310161727241cc635ed528fd9b42caf8667509db873201c75aca9aafa25c94c7 1
+|                drawSprite(drawX, drawY, i5 - 8, spriteTypeMapping[233], 0, i3, 5, 98304, (i8 & (-9)) | 4);
+@ 2344 1 1a3d169673557b175cd4b111bc12e23ec6965e4caf6b679f938e9b46c0af96b2 1
+|                drawSprite(drawX, drawY, i5 + 10, spriteTypeMapping[255], 0, i3 & (-262145), 0, i7, i8);
+@ 2349 1 48b3ab4f55958ee47e374572f648aca5b3be85f08ceaab0a79b1ba4ec07179fe 1
+|            drawSprite(drawX, drawY, i5 + 16, spriteTypeMapping[236], 0, i3, 5, i7, i8);
+@ 2351 1 442390ce5d897c81e964422f603f9fe6cefad4dceaca43604564e21fa4feb16f 1
+|            drawSprite(drawX, drawY, i5 + 3, spriteTypeMapping[193], i6, i3, 6, 73728, i8);
+@ 2354 1 d4a413f158dbcf27a9d4009589b5bd7bb80d9ff76199ef2c25e2a60f37c9dbd5 1
+|            drawSprite(drawX, drawY, i5 + 18, spriteTypeMapping[193], i6, i3, 6, 49152, i8);
+@ 2356 1 a15d5f568b89455c4c0f1d797d7fd273c9c71570a6b26c741c0ee7f40abd1a3d 1
+|            drawSprite(drawX, drawY, i5 + 14, spriteTypeMapping[236], 0, i3, 5, 40960, i8 | 1);
+@ 2361 1 a297eaf6700312336dd11c9e8735dd7c0ceb25779589d8b8f344276ae8e8a4d0 1
+|        drawSprite(drawX, drawY, i5, spriteTypeMapping[i4], i6, i3, s, i7, i8);
+@ 2363 1 0418827e9cccac58a8ab32682a1a004dd97435d8d2ccdf0f3c02b34f7aac3d9a 1
+|            drawSprite(drawX, drawY, frameFloorHeight + 32, spriteTypeMapping[237], 0, i3, 4, 65536, 16);
+@ 2367 1 c98b336f02ae4d45fb082946f05b141ce7f7548c2410fbb673530cd264b044d3 1
+|                drawSprite(drawX, drawY, i5 + 12, spriteTypeMapping[146], i6, i3, 4, 49152, i8);
+@ 2374 1 7d9764768d6dcd367767a6f7cbe0c2fa1cbe650c34530ec482d8107c37f21d41 1
+|                drawSprite(drawX, drawY, i5, spriteTypeMapping[254], i6, i3, 0, i7, i8);
+@ 2382 1 c9e21b0f9b1580b5d620835fc12a259d5268944b46b7e0a148fc4bc91b7202b8 1
+|                    drawSprite(drawX, drawY, i5, spriteTypeMapping[i4], 9, i3, s, i7, i8);
+@ 2384 1 8537842a1a056aea3602ab7ab5b723243f67264d57ce0d9dfff58f5cd4a8b5e7 1
+|                    drawSprite(drawX, drawY, i5, spriteTypeMapping[i4], 10, i3, s, i7, i8);
+@ 2390 1 8b12f413daf2e9030f521581ad0a8cfc3fc6ef77ae8bdc871a30a78757ebaba3 1
+|                drawSprite(drawX, drawY, i5 + 8 + 2, spriteTypeMapping[242], 0, i3, 6, 32768, 0);
+@ 2392 1 8003126087b905082a9bad844b02970feb98009b5dc771776a49d027027ef8ec 1
+|                drawSprite(drawX, drawY, i5 + 10, spriteTypeMapping[236], 0, i3 & (-262145), 4, i7, i8 & (-13));
+@ 2734 2 6e6f2ab4b8777126b050a08f2094eaab8713b454eb48dcd29f1a46e0ff0fbf3e 2
+|        int i = 0; // (the last branch ends in App.fatalError(66), which does not return)
+|        int i2 = 0;
+@ 2842 29 db6bb4206b0ada466c2ac2295647e5aa9a6823d36b17710e567222fc3a835002 51
+|                for (int i18 = 0; i18 < i15; i18 += 256) {
+|                    int i19 = i18 + 256 > i15 ? i15 - i18 : 256;
+|                    ResourceReader.fillBuffer(inputStreamOpenMapSection2, i19);
+|                    int i20 = 0;
+|                    while (i20 < i19) {
+|                        if (i12 == 0) {
+|                            wallData[wallX1 + i16] = ResourceReader.readUnsignedByteTimes8();
+|                        } else if (i12 == 1) {
+|                            wallData[wallY1 + i16] = ResourceReader.readUnsignedByteTimes8();
+|                        } else if (i12 == 2) {
+|                            wallData[wallX2 + i16] = ResourceReader.readUnsignedByteTimes8();
+|                        } else if (i12 == 3) {
+|                            wallData[wallY2 + i16] = ResourceReader.readUnsignedByteTimes8();
+|                        } else if (i12 == 4) {
+|                            wallData[wallTexture + i16] = ResourceReader.readUnsignedByte();
+|                            markWallTexture((int) wallData[wallTexture + i16]);
+|                            if (wallData[wallTexture + i16] == 24) {
+|                                int i21 = (wallData[wallX1 + i16] + ((wallData[wallX2 + i16] - wallData[wallX1 + i16]) / 2)) >> 6;
+|                                int i22 = (wallData[wallY1 + i16] + ((wallData[wallY2 + i16] - wallData[wallY1 + i16]) / 2)) >> 6;
+|                                byte[] bArr = cellFlags;
+|                                int i23 = (i22 * 32) + i21;
+|                                bArr[i23] = (byte) (bArr[i23] | 4);
+|                            } else if (wallData[wallTexture + i16] == 19) {
+|                                markWallTexture(18);
+|                            } else if (wallData[wallTexture + i16] == 18) {
+|                                markWallTexture(19);
+|                            }
+|                        } else if (i12 == 5) {
+|                            wallFlags[i16] = ResourceReader.readShort() & 65535;
+|                            if ((wallFlags[i16] & 32768) == 0) {
+|                                wallData[wallU1 + i16] = 0;
+|                                wallData[wallU2 + i16] = (short) Math.max(Math.abs(wallData[wallX2 + i16] - wallData[wallX1 + i16]), Math.abs(wallData[wallY2 + i16] - wallData[wallY1 + i16]));
+|                            } else {
+|                                wallData[wallU1 + i16] = (short) Math.max(Math.abs(wallData[wallX2 + i16] - wallData[wallX1 + i16]), Math.abs(wallData[wallY2 + i16] - wallData[wallY1 + i16]));
+|                                wallData[wallU2 + i16] = 0;
+|                            }
+|                            if ((wallFlags[i16] & 64) != 0) {
+|                                if ((wallFlags[i16] & 4) != 0) {
+|                                    short[] sArr3 = wallData;
+|                                    int i24 = wallX1 + i16;
+|                                    sArr3[i24] = (short) (sArr3[i24] + 3);
+|                                    short[] sArr4 = wallData;
+|                                    int i25 = wallX2 + i16;
+|                                    sArr4[i25] = (short) (sArr4[i25] + 3);
+|                                } else if ((wallFlags[i16] & 8) != 0) {
+|                                    short[] sArr5 = wallData;
+|                                    int i26 = wallX1 + i16;
+|                                    sArr5[i26] = (short) (sArr5[i26] - 3);
+|                                    short[] sArr6 = wallData;
+|                                    int i27 = wallX2 + i16;
+|                                    sArr6[i27] = (short) (sArr6[i27] - 3);
+@ 2872 8 e73e8c826b3f820f28d38635d8e12c0094068b1011b47e13141c0a59a55155ac 15
+|                            } else if ((wallFlags[i16] & 32) != 0) {
+|                                if ((wallFlags[i16] & 4) != 0) {
+|                                    short[] sArr7 = wallData;
+|                                    int i28 = wallY1 + i16;
+|                                    sArr7[i28] = (short) (sArr7[i28] + 3);
+|                                    short[] sArr8 = wallData;
+|                                    int i29 = wallY2 + i16;
+|                                    sArr8[i29] = (short) (sArr8[i29] + 3);
+|                                } else if ((wallFlags[i16] & 8) != 0) {
+|                                    short[] sArr9 = wallData;
+|                                    int i30 = wallY1 + i16;
+|                                    sArr9[i30] = (short) (sArr9[i30] - 3);
+|                                    short[] sArr10 = wallData;
+|                                    int i31 = wallY2 + i16;
+|                                    sArr10[i31] = (short) (sArr10[i31] - 3);
+@ 2881 32 89693aefe643d8f1c458877aa41e2199de1606f09b12b5ba83a07030a5dd338f 5
+|                            }
+|                            if ((wallFlags[i16] & 2) != 0) {
+|                                if (dynamicLineCount >= 120) {
+|                                    App.fatalError(64);
+|                                    return -1;
+@ 2914 23 02aad7a0c1f6da158f093f2ee396f151cf39c331b1a12b7d11a7089042b5da18 13
+|                                dynamicLines[0 + dynamicLineCount] = i16;
+|                                dynamicLines[240 + dynamicLineCount] = 255;
+|                                dynamicLines[120 + dynamicLineCount] = 255;
+|                                int i32 = (wallData[wallX2 + i16] + wallData[wallX1 + i16]) >> 1;
+|                                int i33 = (wallData[wallY2 + i16] + wallData[wallY1 + i16]) >> 1;
+|                                if ((wallFlags[i16] & 256) != 0) {
+|                                    i33 -= 32;
+|                                } else if ((wallFlags[i16] & 512) != 0) {
+|                                    i33 += 32;
+|                                } else if ((wallFlags[i16] & 1024) != 0) {
+|                                    i32 += 32;
+|                                } else if ((wallFlags[i16] & 2048) != 0) {
+|                                    i32 -= 32;
+@ 2938 2 0bdd73cea2fedd07611c62a54b92794edfaa70d58485790e275b98633ebbdbfd 2
+|                                linkDynamicLine(dynamicLineCount, i32, i33);
+|                                dynamicLineCount++;
+@ 2941 2 473482b592f4148a76853e73ff62d28a87642b0c9ae0c6dc7a9c6d129e39a28c 0
+@ 2944 1 2b20397f8af815313d73d43e37280d5d056094204bfe313599b565620cddbe4c 2
+|                        i20 += i14;
+|                        i16++;
+@ 2959 27 7fe51c41de5df085608b46c4932163f366167068ac773b31023d187c0381fe6d 21
+|                for (int i40 = 0; i40 < i37; i40 += 256) {
+|                    int i41 = i40 + 256 > i37 ? i37 - i40 : 256;
+|                    ResourceReader.fillBuffer(inputStreamOpenMapSection3, i41);
+|                    int i42 = 0;
+|                    while (i42 < i41) {
+|                        thingData[thingNode + i38] = -1;
+|                        thingData[thingNextInNode + i38] = -1;
+|                        thingData[thingNextSorted + i38] = -1;
+|                        thingData[thingEntity + i38] = -1;
+|                        thingData[thingScale + i38] = 64;
+|                        thingData[thingZ + i38] = 32;
+|                        if (i34 == 0) {
+|                            thingData[thingX + i38] = ResourceReader.readUnsignedByteTimes8();
+|                        } else if (i34 == 1) {
+|                            thingData[thingY + i38] = ResourceReader.readUnsignedByteTimes8();
+|                        } else if (i34 == 2) {
+|                            thingFlags[i38] = ResourceReader.readUnsignedByte();
+|                        } else if (i34 == 3) {
+|                            int[] iArr = thingFlags;
+|                            int i43 = i38;
+|                            iArr[i43] = iArr[i43] | ((ResourceReader.readShort() & 65535) << 16);
+@ 2987 1 fef163e8f675988c54afe051202359dcdddf2c129a93d40daa90eaa37843614b 2
+|                        i42 += i36;
+|                        i38++;
+@ 2996 15 e0d55c3d78a40c46d4fbca1338e3ef5fead8f9a42c2f3577ee3eba774a7b35c5 9
+|                for (int i48 = 0; i48 < i45; i48 += 256) {
+|                    int i49 = i48 + 256 > i45 ? i45 - i48 : 256;
+|                    ResourceReader.fillBuffer(inputStreamOpenMapSection4, i49);
+|                    int i50 = 0;
+|                    while (i50 < i49) {
+|                        if (i44 == 0) {
+|                            thingData[thingZ + i46] = ResourceReader.readByte();
+|                        } else if (i44 == 1) {
+|                            thingFlags[i46] = thingFlags[i46] | (ResourceReader.readUnsignedByte() << 8);
+@ 3012 1 3a67106ff984a62002597ce13b14f610cbeff3ec6086eb9eebf632481d149733 2
+|                        i50++;
+|                        i46++;
+@ 3294 1 5b0374dc1dcbdff74c7961c4f740cb4d488df850a00301128bf0b47dc683294b 1
+|                int i24 = i23 & 16843008 /* 0x1010100 */;
+@ 3299 1 fd7f67514d03ad9c6708dd737f3f80e49f57135b8c0c1f0bb34329dc59fdcf93 1
+|                int i28 = i27 & 16843008 /* 0x1010100 */;
+@ 3304 1 c767350ef39bbe6d4a30ec09dc3b2e7865b069ca08905eeff19c0a9a56ae31cf 1
+|                int i32 = i31 & 16843008 /* 0x1010100 */;
+@ 3309 1 25134be06a31a110fab84a950b3729d358108c824ee5518484e996b493d0436c 1
+|                int i36 = i35 & 16843008 /* 0x1010100 */;
+@ 3314 1 77a4ef888262b60219bf78ec0ebdc61d8b2b136d37174966f446d19dd9382220 1
+|                int i40 = i39 & 16843008 /* 0x1010100 */;
+@ 3319 1 0209449b920137b4edff3244bce4b1e4069032055bba1c26ce7ea35033d0e089 1
+|                int i44 = i43 & 16843008 /* 0x1010100 */;
+@ 3324 1 55a4fc4e11b6b411224e479114c9e598faa6e2ae82e52c73a3354494b2bcbf1b 1
+|                int i48 = i47 & 16843008 /* 0x1010100 */;
+@ 3329 1 ae17cf47230cda34e01b534e0c6b170317b037a759a4766ab3b4d808ffee1d72 1
+|                int i52 = i51 & 16843008 /* 0x1010100 */;
+@ 3341 1 fba6771fdf01e00ec3e1b0d4c013573eb75e2e35c660b5ada5a24bc9494f1634 1
+|                int i54 = i53 & 16843008 /* 0x1010100 */;
+FILE MenuBuilder.java
+@ 97 1 b7043959a901349b918cbfe5cd47773a29537587361b6e82ff7ec9a7199c89ab 0
+@ 101 1 3fd3a5648802529f0a890b2f64b6c2094bc36289262db434789b2dd3988a6b8e 0
+@ 106 1 75de720101fc68dc4a3cfeaee7aa226fa25b96fc6332b67faf0454fa1288bb87 1
+|            int i4 = MenuScreens.backScreenId;
+@ 115 1 03c14408728f88ff7bec312cd61ec602997a2e71d29c6f063773f5c842d941f8 1
+|            MenuScreens.backScreenId = i4;
+@ 117 1 11354c03a468d10293d4a83431d3a41c31abe89c777f81aafce6d7733371512b 1
+|            App.fatalError((Throwable) e, 21);
+@ 121 4 2fa5005ed8291031eb96df6a3c72f052d1771afcf147703eb4822651cfd2eea1 0
+@ 128 1 2b1c5e4a7942ec046aefa1b80852dd26db01824ce48289960ef0fecbe4a72f6e 0
+@ 160 2 8b5dc8a6a69c1806f1855175c0608c70584aae80553155d08f2cc632af8aa238 1
+|            inputStreamOpenResource.close();
+@ 164 1 11354c03a468d10293d4a83431d3a41c31abe89c777f81aafce6d7733371512b 1
+|            App.fatalError((Throwable) e, 21);
+@ 721 2 ac1c60701ea3ea91d4637e33a6e378a47c9d35db21a5d90b1c74454a694fee95 1
+|                // original bytecode: row 6 tests App.moreGamesMode, but both outcomes lead to the return below
+@ 1179 1 680fae1431267829e188e26d2a2e680048146c1f36264536699a7cd929b8e82f 0
+@ 1185 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 1
+|        return 0;
+FILE Player.java
+@ 891 1 29bfe7883914e0da29e92fe1ca1e0e4b1017d3f2cfd776112876160e04882a17 0
+@ 898 1 29bfe7883914e0da29e92fe1ca1e0e4b1017d3f2cfd776112876160e04882a17 0
+@ 906 1 29bfe7883914e0da29e92fe1ca1e0e4b1017d3f2cfd776112876160e04882a17 0
+@ 932 1 29bfe7883914e0da29e92fe1ca1e0e4b1017d3f2cfd776112876160e04882a17 0
+@ 949 1 29bfe7883914e0da29e92fe1ca1e0e4b1017d3f2cfd776112876160e04882a17 0
+@ 956 1 29bfe7883914e0da29e92fe1ca1e0e4b1017d3f2cfd776112876160e04882a17 0
+@ 979 1 29bfe7883914e0da29e92fe1ca1e0e4b1017d3f2cfd776112876160e04882a17 0
+FILE ResourceReader.java
+@ 167 4 9b42de57dd3f07054f6e2f5ca8fc52332f02bd0c263102c54901565b4d4832a9 0
+@ 174 1 2b1c5e4a7942ec046aefa1b80852dd26db01824ce48289960ef0fecbe4a72f6e 0
+@ 181 2 b0cc190f524c549fb18de84da6f525e3bffe015c237b1ef17656703938069c33 1
+|            inputStreamOpenTable.close();
+@ 184 1 053a0702ce599fd91e621cde89351e699faf9f8aa753da5786c4e62866ae6854 1
+|            App.fatalError((Throwable) e, 77);
+@ 189 4 0f51de4ca707c42c8b3c952f7936ba8df228331678527309d89fa9cdfda294a2 0
+@ 196 1 2b1c5e4a7942ec046aefa1b80852dd26db01824ce48289960ef0fecbe4a72f6e 0
+@ 214 2 b0cc190f524c549fb18de84da6f525e3bffe015c237b1ef17656703938069c33 1
+|            inputStreamOpenTable.close();
+@ 217 1 053a0702ce599fd91e621cde89351e699faf9f8aa753da5786c4e62866ae6854 1
+|            App.fatalError((Throwable) e, 77);
+@ 222 4 e0df8666d3b3c462cfcdbedf6ef9feb0dfa2c1e7470e8ebea0dbd76a24e9c554 0
+@ 229 1 2b1c5e4a7942ec046aefa1b80852dd26db01824ce48289960ef0fecbe4a72f6e 0
+@ 249 2 b9823497565761e11a9e327f18219168f5b3a630bf3ec54b6efb43eac977c322 1
+|            inputStreamOpenStringTable.close();
+@ 252 1 053a0702ce599fd91e621cde89351e699faf9f8aa753da5786c4e62866ae6854 1
+|            App.fatalError((Throwable) e, 77);
+FILE ScriptThread.java
+@ 3 1 ecee62bc328547cac66aacee6a1b2b19bb35c570d3c1bb5366fedbca2dd21420 0
+@ 13 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 97
+|    // Script op numbers (the op field of an event's op list). The names are the EV_ names of the DS project (mappings/script_ops.md), checked
+|    // against what each case does here; the status column of that table says how closely the two builds agree. The _NOWAIT variants and
+|    // EV_OPENLINE / EV_CLOSELINE are named from the behaviour (the DS notes give two ops the same name, or only EV_*LINE).
+|    static final int EV_GOTO = 1;                  // moves the player to a cell and facing
+|    static final int EV_CHANGEMAP = 2;             // level change
+|    static final int EV_TRIGGER = 3;               // triggers the events of a cell and waits for them
+|    static final int EV_MESSAGE = 4;               // message line or cinematic caption
+|    static final int EV_SHOW = 7;                  // shows a thing and links its entity into the cell
+|    static final int EV_DIALOG = 8;                // dialog box, waits for it to close
+|    static final int EV_GIVEMAP = 9;               // reveals an automap area
+|    static final int EV_PASSWORD = 10;             // stores the password and opens the entry screen
+|    static final int EV_CHANGESTATE = 11;          // sets the state (status) of an event
+|    static final int EV_LOCK = 12;                 // locks a door
+|    static final int EV_UNLOCK = 13;               // unlocks a door
+|    static final int EV_OPENLINE = 15;             // opens a door wall line (name from the behaviour; the DS notes only say EV_*LINE)
+|    static final int EV_CLOSELINE = 16;            // closes a door wall line (name from the behaviour; the DS notes only say EV_*LINE)
+|    static final int EV_HIDE = 18;                 // hides a thing or all things of a cell
+|    static final int EV_NEXTSTATE = 19;            // state of an event + 1
+|    static final int EV_PREVSTATE = 20;            // state of an event - 1
+|    static final int EV_REQSTAT = 23;              // continues only when a player stat is high enough
+|    static final int EV_FORCEMESSAGE = 24;         // sets the script text line
+|    static final int EV_ANIM = 25;                 // spawns an effect animation at a cell
+|    static final int EV_GIVEITEM = 26;             // adds an item to the player
+|    static final int EV_SCREENSHAKE = 29;          // screen shake
+|    static final int EV_CHANGEFLOORCOLOR = 30;     // fills the floor row colours
+|    static final int EV_OPENSTORE = 33;            // opens the store menu
+|    static final int EV_WAIT = 37;                 // waits some milliseconds
+|    static final int EV_REQITEM = 38;              // continues only when the player has an item
+|    static final int EV_NOTE = 40;                 // adds a note to the quest log
+|    static final int EV_ENDGAME = 41;              // starts the credits
+|    static final int EV_WANDCHAT = 44;             // adds a wand chat bubble line
+|    static final int EV_WAKEMONSTER = 45;          // wakes a monster
+|    static final int EV_LERPFLAT = 46;             // sets the floor or ceiling height
+|    static final int EV_LERPSPRITE = 48;           // moves a thing to a cell over time and waits for it
+|    static final int EV_SWITCHON = 50;             // switches a lever on
+|    static final int EV_SWITCHOFF = 51;            // switches a lever off
+|    static final int EV_CAMERATIME = 53;           // data op, no code of its own
+|    static final int EV_CAMERAKEY = 54;            // starts a camera track at a key
+|    static final int EV_ACTIVATEFIREPIT = 59;      // activates a portal (fire pit)
+|    static final int EV_SHOWCHATBUBBLE = 60;       // sets the chat bubble of an npc
+|    static final int EV_STARTCINEMATIC = 61;       // starts a cinematic
+|    static final int EV_ENDCINEMATIC = 62;         // ends a cinematic
+|    static final int EV_GLOBALFLOOR = 63;          // global floor on or off
+|    static final int EV_NAMEENTITY = 66;           // sets the map string name of an entity
+|    static final int EV_MONSTERSTAT = 67;          // sets a stat of a monster
+|    static final int EV_MONSTERFLAGS = 68;         // sets, adds or clears monster flags
+|    static final int EV_CLEARMONSTEREFFECTS = 69;  // clears the status effects of a monster
+|    static final int EV_DEACTIVATE = 70;           // puts a monster to sleep
+|    static final int EV_LERPBLOCK = 72;            // slides a block and waits for it
+|    static final int EV_TAKEITEM = 73;             // removes an item from the player
+|    static final int EV_LERPSPRITE_NOWAIT = 74;    // as EV_LERPSPRITE without waiting (the DS notes call both EV_LERPSPRITE)
+|    static final int EV_TRIGGER_NOWAIT = 75;       // triggers a cell on a new thread, no waiting (the DS notes call both EV_TRIGGER)
+|    static final int EV_SHOWCORPSE = 79;           // turns a monster into a corpse
+|    static final int EV_GIVERELIQUARYLOOT = 80;    // opens the reliquary container of a cell
+|    static final int EV_LERPSPRITESCALE = 81;      // changes the scale of a thing over time
+|    static final int EV_CRYSTALHEAL = 82;          // crystal heal
+|    static final int EV_AWARDSECRET = 83;          // secret found, with the all-secrets bonus
+|    static final int EV_AIGOAL = 89;               // gives a monster an ai goal
+|    static final int EV_LEVELSCRIPT = 90;          // level specific script
+|    static final int EV_LERPBLOCK_NOWAIT = 96;     // as EV_LERPBLOCK without waiting (the DS notes call both EV_LERPBLOCK)
+|    static final int EV_ENTITYFRAME = 98;          // sets the animation frame of an entity
+|    static final int EV_SPAWNENTITYPARTICLES = 100;// particle burst at a thing
+|    static final int EV_ENDCOMBAT = 101;           // removes every monster from the acting list
+|
+|    // Ops that the DS build handles and this build does not: dispatchOp sends them to the default case (error 2). Named for the table only.
+|    static final int EV_PAIN = 5;
+|    static final int EV_TOGGLELOCK = 14;
+|    static final int EV_INCSTAT = 21;
+|    static final int EV_DECSTAT = 22;
+|    static final int EV_SAVEGAME = 27;
+|    static final int EV_ABORTMOVE = 28;
+|    static final int EV_CHANGECEILCOLOR = 31;
+|    static final int EV_ENABLEWEAPONS = 32;
+|    static final int EV_CHANGESPRITE = 34;
+|    static final int EV_SPAWNPARTICLES = 35;
+|    static final int EV_REFRESHVIEW = 36;
+|    static final int EV_PLAYSOUND = 42;
+|    static final int EV_CHANGESTATERANDOM = 49;
+|    static final int EV_TOGGLESWITCH = 52;
+|    static final int EV_GLOBALCEIL = 64;
+|    static final int EV_OSCILLATEFLOOR = 65;
+|    static final int EV_UPDATEWEAPON = 71;
+|    static final int EV_QUELLWAND = 77;
+|    static final int EV_AIMOVETO = 78;
+|    static final int EV_STEALGOLD = 84;
+|    static final int EV_GAYAHEADFRAME = 85;
+|    static final int EV_DAMAGEENTITY = 86;
+|    static final int EV_SETDRAGONMOOD = 87;
+|    static final int EV_ADJUSTDRAGONMOOD = 88;
+|    static final int EV_FADEOUT = 91;
+|    static final int EV_KNOCKBACK = 92;
+|    static final int EV_REQMOOD = 93;
+|    static final int EV_SHOWHAMMERCUES = 97;
+|    static final int EV_RESETCMDINDEX = 99;
+|    // Also unhandled here and without a DS name: 6, 17 (the DS notes only say EV_*LINE), 94, 95 (EV_LERPSPRITE in DS), 0, 39, 43, 47, 55, 56, 57, 58, 76.
+|
+|
+@ 99 10 aee5e4bb3c6585ce0b7192efe0db246364f4c9f7ddd15ec593394311bb66f8ea 1
+|    // Runs the ops of the event in one frame, from the cursor on. Skips ops whose flags do not fit the event's trigger mask. Each op goes to dispatchOp. A result 2 stores the cursor and returns 2; 3 returns 3; otherwise it carries on and returns 1 if any op ran, else 0. Before an op runs its flags word gets bit 256 set; after it ran (result other than 3) the flags are cleared when the op is flagged 512, so it no longer matches. (jadx had a duplicated branch for events without a trigger class that cleared the flags regardless of the 512 bit; the bytecode has one shared test, fixed here.)
+@ 111 1 ede0a70650c4e31004d35b9120c2d561937227c828d4f66c7760f32bf0689f93 0
+@ 121 2 662fa6209f29966fed36846e67881e5086a59a8f6fdea9cc3dad842daf125c48 2
+|        if ((this.frames[8 + i] & 33488896 /* 0x1FE0000: bits 17 to 24 */) != 0) {
+|            i6 |= this.frames[8 + i] & 33488896 /* 0x1FE0000: bits 17 to 24 */;
+@ 132 21 5a8fb9665e67013e27a1108f7653484560216a16a7bf785a4eacd2be4fc5b965 0
+@ 154 1 4ceaa12a84fb3986c288da31d83341b791e1f8112621b73c013784ee5006bcf2 1
+|            } else if ((i10 & 33488896 /* 0x1FE0000: bits 17 to 24 */) != 0) {
+@ 156 1 4eee3081a62afeb27b05d2d6ba5eeb4c6bc2053113d4596c1633184dbb3ee934 2
+|            }
+|            if ((this.frames[8 + i] & i10) == 0) {
+@ 158 19 09cc435a1925dc95f4a85f8f8a65d76e959c52f4d7b38bef2674eab088c35b0c 0
+@ 178 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 17
+|            int i11 = i5 + i7 + 2;
+|            iArr[i11] = iArr[i11] | 256;
+|            int iDispatchOp = dispatchOp(i, i8, i9, i3);
+|            if (iDispatchOp == 0) {
+|                continue;
+|            }
+|            if (iDispatchOp != 3 && (i10 & 512) != 0) {
+|                iArr[i5 + i7 + 2] = 0;
+|            }
+|            if (iDispatchOp == 2) {
+|                this.frames[16 + i] = (byte) (i7 / 3);
+|                return iDispatchOp;
+|            }
+|            if (iDispatchOp == 3) {
+|                return iDispatchOp;
+|            }
+|            z = true;
+@ 188 1 f659e013a0310ce1f6451668b26b569f07448cb55d50f10c84acbff66047819c 1
+|            case EV_MESSAGE:
+@ 210 1 c572c998235c415d348afa43303dec1b18078da8dd4b042b840aefcf7e04b0f1 1
+|            case EV_DIALOG:
+@ 220 1 10857c2e1d972a1054df8e4927a5c130e821aed826eb368deb19f04786b8fbe7 1
+|            case EV_REQSTAT:
+@ 223 1 553e0d8aa3a6d1b466a9db9e82b7b6390051493931a6ee5e1f1a541c98021d89 1
+|            case EV_FORCEMESSAGE:
+@ 231 1 dd5503f3b6e83aeba367cda104fab1af5036f1cec290696a49ba46e0d6490acf 1
+|            case EV_REQITEM:
+@ 234 1 c99c62af5df8e3ddbd75b48a6912d01de420cfc939825dd4d2881c068c11a49f 1
+|            case EV_NOTE:
+@ 238 1 c97ff254880af6e8cdd1118cd9be516076d492c38004ce33ced284811b5efc5a 1
+|            case EV_WANDCHAT:
+@ 241 1 dfdaa3c9f36c8986527d85c689b077e8b037cfdea323ee9370ab6388dd5346ee 1
+|            case EV_AWARDSECRET:
+@ 274 1 cbbe7d7b06c87748d30f779a549db5f5788b4d5753533232580a6ec291a8b179 1
+|            case EV_GOTO:
+@ 292 1 312ec5678d21b7dc78e58084dcff978f81e867ba42f5f82a669cb51121503a93 1
+|            case EV_CHANGEMAP:
+@ 297 2 4473c91fa7cf8d7d71dcafb4b1bde974a165cce522cbe6355fb986748ae8daed 2
+|            case EV_TRIGGER:
+|            case EV_TRIGGER_NOWAIT:
+@ 301 1 b245fdc5819fc0fa3aa6adf8e0cfcd49b000d98326e2401ee7930f3ee19ea4e0 1
+|                if (i2 == EV_TRIGGER_NOWAIT) {
+@ 313 1 f659e013a0310ce1f6451668b26b569f07448cb55d50f10c84acbff66047819c 1
+|            case EV_MESSAGE:
+@ 335 1 7d36ea1dcad5a41c092f8449bca3389abbfee4026ed38f7ddc4fa2a94ff2d6e5 1
+|            case EV_PAIN:
+@ 337 1 29b085b102c66ca629c98008b85ba356094c1b0980dc7635d21efca9740eb29d 1
+|            case EV_TOGGLELOCK:
+@ 339 9 498765958e21c16a31637d4709079f98da5ae393b334534c6bfc0534f0b93a0c 9
+|            case EV_INCSTAT:
+|            case EV_DECSTAT:
+|            case EV_SAVEGAME:
+|            case EV_ABORTMOVE:
+|            case EV_CHANGECEILCOLOR:
+|            case EV_ENABLEWEAPONS:
+|            case EV_CHANGESPRITE:
+|            case EV_SPAWNPARTICLES:
+|            case EV_REFRESHVIEW:
+@ 349 1 92a47b0afb24001c67898d5ae09860b41a3739a63659d65e17cb6d0d6d978fd1 1
+|            case EV_PLAYSOUND:
+@ 352 2 4f0bf8923a5f18de4269d7e8267d5d74caacad4d2e4e7a00c21b42d656f94d3f 2
+|            case EV_CHANGESTATERANDOM:
+|            case EV_TOGGLESWITCH:
+@ 358 3 257fc4e114fe63b851287d5fe40ce8154a68d6bf219c09ce5db0c175f3fe74ee 3
+|            case EV_GLOBALCEIL:
+|            case EV_OSCILLATEFLOOR:
+|            case EV_UPDATEWEAPON:
+@ 362 10 39ed45d94174b449952c9699576d15d0f3c452b9c0cb51bdbb0cd11bd88428f7 10
+|            case EV_QUELLWAND:
+|            case EV_AIMOVETO:
+|            case EV_STEALGOLD:
+|            case EV_GAYAHEADFRAME:
+|            case EV_DAMAGEENTITY:
+|            case EV_SETDRAGONMOOD:
+|            case EV_ADJUSTDRAGONMOOD:
+|            case EV_FADEOUT:
+|            case EV_KNOCKBACK:
+|            case EV_REQMOOD:
+@ 374 2 651bc79c574f4653d7a1cec20667f7a0634bdbcbf18f963d39cd4a817b087234 2
+|            case EV_SHOWHAMMERCUES:
+|            case EV_RESETCMDINDEX:
+@ 379 1 50ac461feeb28294b21af43763d9faec137161f61be5848777b8c7a4d61a0b96 1
+|            case EV_SHOW:
+@ 399 1 c572c998235c415d348afa43303dec1b18078da8dd4b042b840aefcf7e04b0f1 1
+|            case EV_DIALOG:
+@ 439 1 7ff59a3d17e7224fe22baecd41b5a57fbc5dafafe853772a131d8a1627ded79c 1
+|            case EV_GIVEMAP:
+@ 442 1 8cd3e702109ffcf0079e28de7e0d930f3a4ff4e156e15e95c0d2bf308aee2bfb 1
+|            case EV_PASSWORD:
+@ 451 3 4c9d3de277826c79471eed7426d78619883a010a6a16ed309e383b7652471b6c 3
+|            case EV_CHANGESTATE:
+|            case EV_NEXTSTATE:
+|            case EV_PREVSTATE:
+@ 460 1 deb9e209007ceac1c4d3e13c97b2099f3bba3b4b0d8d0f5ccb1efc307739ad05 1
+|                if (i2 == EV_CHANGESTATE) {
+@ 462 1 6433c43853f653632e8393c17381c6a10d08e543d025b02ffe106558e73da7dc 1
+|                } else if (i2 == EV_NEXTSTATE) {
+@ 466 1 67bb0ba81df568c715fff79c08e45f6181ea6c8290754c742eefc381079615c3 1
+|                } else if (i2 == EV_PREVSTATE && this.status > 0) {
+@ 471 1 4c7d70670c53efe902030fca9c2ceca6b64260ca9afdb1cc1764d4d09cdd6668 1
+|            case EV_LOCK:
+@ 474 1 574cf5cb621b47e5e11124760c93944189d8ecd075f161c9ce04a83f66ec9a10 1
+|            case EV_UNLOCK:
+@ 477 2 a5da2e102b3bec7863a9cae2f8901f5a69b810cc230f411a19ac951cf49cf62d 2
+|            case EV_OPENLINE:
+|            case EV_CLOSELINE:
+@ 480 1 9aa70d7d6fa8fddb4619d2ff6f1248ae09d50c930a7b853393a27e4511b5d396 1
+|            case EV_HIDE:
+@ 513 1 10857c2e1d972a1054df8e4927a5c130e821aed826eb368deb19f04786b8fbe7 1
+|            case EV_REQSTAT:
+@ 530 1 553e0d8aa3a6d1b466a9db9e82b7b6390051493931a6ee5e1f1a541c98021d89 1
+|            case EV_FORCEMESSAGE:
+@ 538 1 d2f618a330e28078e223a17902c8dfaadfd6789a865b9ccf4d3b59a9fd210e7e 1
+|            case EV_ANIM:
+@ 541 1 393ec232839e9df07fb3b96824e09b555ce47d2f60cf6399142471feb4e1f754 1
+|            case EV_GIVEITEM:
+@ 544 1 8b3adb8bb0c4ac1bb1721350acfc413410ef1ed471240f46ad9a86fc0d63089f 1
+|            case EV_SCREENSHAKE:
+@ 548 1 3fefff2b2e0c6db992a6399d4de5df91b60a3ce9163df1ec866164bb9a00ca53 1
+|            case EV_CHANGEFLOORCOLOR:
+@ 553 1 9d6b9c49bc09d651b4012645831eeeca3573c6d63939badf91609831f87d137e 1
+|            case EV_OPENSTORE:
+@ 565 1 3addc23c7b5fa1656bd515869fb633b86ad73b9c58b20fdc7bb6ecf68c6b288b 1
+|            case EV_WAIT:
+@ 576 1 dd5503f3b6e83aeba367cda104fab1af5036f1cec290696a49ba46e0d6490acf 1
+|            case EV_REQITEM:
+@ 598 1 c99c62af5df8e3ddbd75b48a6912d01de420cfc939825dd4d2881c068c11a49f 1
+|            case EV_NOTE:
+@ 602 1 6f6f62f4ef785955f195a77757a0030852a5cf439f5bd8ba6ac895a8feec8a16 1
+|            case EV_ENDGAME:
+@ 610 1 c97ff254880af6e8cdd1118cd9be516076d492c38004ce33ced284811b5efc5a 1
+|            case EV_WANDCHAT:
+@ 613 1 0aed3e10a0737b2a1f933c2248e9a883ed9ce589089ffe109c7d40c4b3d06d51 1
+|            case EV_WAKEMONSTER:
+@ 619 1 8a03039f66bceea30f66ccd586eb788600b6242fb7832496f00180b61725b237 1
+|                if (entity.definition.entityClass != 2 || (entity.flags & 17104896 /* 0x1050000: removed, in the awake ring or dead */) != 0) {
+@ 625 1 d969de6345d7a777026286f73ae4a11a5ed638856b90307d84939ed99d3c16b6 1
+|            case EV_LERPFLAT:
+@ 634 2 8d4188528e2c9960c8029882f396e9384d2f2797402cbe51fd1eac57da5a5a63 2
+|            case EV_LERPSPRITE:
+|            case EV_LERPSPRITE_NOWAIT:
+@ 660 1 28a346923b261269d5cdb6b3977b42a779a285e5af7382b624ab8236cb41be5e 1
+|                thingLerpAllocateLerp.flags = i2 == EV_LERPSPRITE_NOWAIT ? 1 : 0;
+@ 666 3 f6166a988de17860743207c0f662650a66fff97f9cb969bfc2ef5514c1c850e2 3
+|            case EV_SWITCHON:
+|            case EV_SWITCHOFF:
+|                if (i2 == EV_SWITCHON) {
+@ 687 2 d621fc95e1dfc41bc7cb57dd02889c14130fb47bea04334477c833c42062838c 1
+|            case EV_CAMERATIME:
+@ 690 1 8d1309e21f2a9fcd5262ca7d3dfc584af0e779eb9e1c083ff336973b1c84911b 1
+|            case EV_CAMERAKEY:
+@ 710 1 f6484d29154a2bf39dd1b0f4a16b90129585707302d323dbbfc940006baa555a 1
+|            case EV_ACTIVATEFIREPIT:
+@ 714 1 2489b08af925a8e75020cc715d0ed63ced63bf60cd1a91f9b4b8654b33fe78b0 1
+|            case EV_SHOWCHATBUBBLE:
+@ 723 1 599093277d9c2c939ed5b61e14765dc7db5ff66842036da8a068042e8bda3391 1
+|            case EV_STARTCINEMATIC:
+@ 732 1 b333bea9d073eb112e1ce0368f1d2e78bd394dc1b00e0d75a0cd8fa96ddfd294 1
+|            case EV_ENDCINEMATIC:
+@ 738 1 50a7b870de9c49d247328f65d5007c88f026702957a9edf3d4e766d95e7f0815 1
+|            case EV_GLOBALFLOOR:
+@ 741 1 ec0ef748c364fe4947e5d85b1d1099656870857be336d7bec98a5fad3e4f5dc9 1
+|            case EV_NAMEENTITY:
+@ 759 1 4f8ce803fea643edac5020a276f5d4560485c770fad75aab07d71a3381143e38 1
+|            case EV_MONSTERSTAT:
+@ 788 1 df0d8e021714e506f43c31b0277f7f9ed436444b1ff177a1f3f13e6b244862e2 1
+|            case EV_MONSTERFLAGS:
+@ 808 1 09443830dfb4e1461358a60b2eabec91a59a456f9e66b013ae8fba90d1f07ea1 1
+|            case EV_CLEARMONSTEREFFECTS:
+@ 821 1 c849a505afe9da47f9c772167ab4a9cc3743f88abeeabee030edddd9499393a6 1
+|            case EV_DEACTIVATE:
+@ 830 3 f3fe5f0a0a0fdf676cd36c14cbd1511ec61569fd7cf7a62e1d38d2e0eb4fd07a 3
+|            case EV_LERPBLOCK:
+|            case EV_LERPBLOCK_NOWAIT:
+|                World.startBlockMove((((i3 >> 15) & 31) * 64) + 32, (((i3 >> 10) & 31) * 64) + 32, (((i3 >> 5) & 31) * 64) + 32, ((i3 & 31) * 64) + 32, (i3 >> 20) * 100, i2 == EV_LERPBLOCK_NOWAIT);
+@ 834 1 17626d0924219d75c4d8f155fce50306e00589c68a52d6bce6d09e67f48e56e1 1
+|            case EV_TAKEITEM:
+@ 837 1 8b091e9292f34171c9ba4750c26e56b18f46ce9d2abe8b0daba71859dd4f6bff 1
+|            case EV_SHOWCORPSE:
+@ 853 1 320ff7fa6ec23008a3e7fef2421e0ab42602283951d458c272c757eb17b5c3ae 1
+|            case EV_GIVERELIQUARYLOOT:
+@ 871 2 fe6438c384494ee17c32132c4dae05214fbc6337bb8b72db6d0b829f469c3c11 1
+|            case EV_LERPSPRITESCALE:
+@ 898 1 c923a3c02fbd62e519150f595b3316ed07f46c2814ef55f4b5230b83745e2006 1
+|            case EV_CRYSTALHEAL:
+@ 909 1 dfdaa3c9f36c8986527d85c689b077e8b037cfdea323ee9370ab6388dd5346ee 1
+|            case EV_AWARDSECRET:
+@ 938 1 2c551ebce5575106359d2c2eb1e63b7be9e2c97d3a104529ae1707c028dc41fc 1
+|            case EV_AIGOAL:
+@ 953 1 8ace2a70c52df23b0b007797544b9fc65a7fcf792b08b77437605439779e2484 1
+|            case EV_LEVELSCRIPT:
+@ 956 1 5062b5f064184222ac72aeb8c44d820df8ac83c6db5e040d53874ecb6b0772f0 1
+|            case EV_ENTITYFRAME:
+@ 969 1 6d658a9f81322e617068196fba06a1c015d5bbfb613ed98ef0aa52c08a8f5108 1
+|            case EV_SPAWNENTITYPARTICLES:
+@ 973 1 054eb3dcecbd6b6dcc8e352c3e558427da5169e4c9ceb60ce2d775888aa818d6 1
+|            case EV_ENDCOMBAT:
+FILE Util.java
+@ 56 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 4
+|                } else {
+|                    // A single '-' is a soft hyphen: dropped, not counted, and the next character is looked at (bytecode offset 104).
+|                    i6++;
+|                    continue;
+@ 57 1 19fdc8babfe455bc3b46141329d4f3846f7d4a109333895a25510b6c340f1312 0
+@ 118 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 2
+|                    // Bytecode offsets 140 to 224: a soft hyphen records (visible width so far, input length so far) and
+|                    // adds no width; '--' is one visible '-' (two input characters); i6 counts input characters, i7 visible ones.
+@ 123 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 1
+|                            i6++;
+@ 128 1 52fc92e809fdd67976275587eb1e8f0f5276944b15301c630b4d8f67d44fd4e4 0
+@ 131 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 1
+|                        i6++;
+@ 132 1 9c50eca6000048ebcaa9e86d2c52fc31a0a2346fe971e8edd35910cba043b1a1 0
+@ 247 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 1
+|        ByteArrayInputStream byteArrayInputStream = null;
+@ 248 11 c8f48d803429ee792cb8dab4c8b4592a5301bebb56a9cd64f79702580a54f94a 5
+|            byteArrayInputStream = new ByteArrayInputStream(recordStoreOpenRecordStore.getRecord(recordStoreOpenRecordStore.enumerateRecords((RecordFilter) null, (RecordComparator) null, false).nextRecordId()));
+|        } catch (Exception e) {
+|            throw e;
+|        } finally {
+|            recordStoreOpenRecordStore.closeRecordStore();
+@ 260 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 2
+|        System.gc();
+|        return new DataInputStream(byteArrayInputStream);
+@ 282 1 60f193f81ff7734e1d6e60d11f275fe81487e044ed277e5445123100f8721c4d 1
+|            App.fatalError((Throwable) e, 82);
+@ 296 1 fa91fc32db3f9ae53b702018fad1ae40462130302f1d0a88b46c7bc61847e5bd 1
+|            App.fatalError((Throwable) e, 83);
+@ 318 4 a8c997715e3bf7c97a854dfc2cb8f0cd2e1f87c868311bce7e7f32165562f4af 0
+@ 325 5 d7f88a48236fe8e6cf46cb54c6adb5bc53bf40686bdb8cd7e2e38e13af235845 1
+|        while (recordStoreExists(str)) {
+@ 331 2 19ef6572d4859685b18dd3fd94e4c039f91e6df394e101067548a57229497ffb 1
+|                RecordStore.deleteRecordStore(str);
+@ 335 1 098559f2a87337cde2767f65447530a8b6f3db9ef84ebdeaf9a42d63e87c1547 1
+|                App.fatalError((Throwable) e, 81);
+FILE World.java
+@ 3 1 ecee62bc328547cac66aacee6a1b2b19bb35c570d3c1bb5366fedbca2dd21420 0
+@ 448 14 f3a008583998310c4f166b30a2c127dc18653deda6cb226747ebbf1354557a56 1
+|    // Line trace along a row or a column of cells: (x1, y1, x2, y2, entity to ignore, class mask where bit n selects entities of class n; bit 1 also selects the player standing in the cell). The trace refuses a line that is neither horizontal nor vertical (traceHitCount 0, traceFirstHit null). Coordinates are clamped to 0..2047 and the line is walked one cell (64 units) at a time from the start; per cell the entities of the list that match the mask and whose thing lies on the line are collected into traceHits, sorted nearest first by Entity.squaredDistanceTo. A WORLD entity ends the trace at the cell edge (traceStopX, traceStopY, with the squared distance as sort key). Results: traceHits, traceHitCount, traceFirstHit. The AI uses it to see whether a line is free (masks such as 64943), Combat and MainCanvas.updateLookTarget to find the target. (jadx had inverted the MainCanvas.gameState == 20 test before the entity is added to traceHits and duplicated the hit-recording block into every branch; both fixed from the bytecode.) (s.java:322)
+@ 517 7 0c65e623acc64bf81fcfb9ab732c78874a26a68b656a9338f2899a435188cb56 0
+@ 525 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 4
+|                        if (0 == (entity5.flags & 33554432) && 0 != (MapRenderer.thingFlags[entity5.getThingIndex()] & 251658240)) {
+|                            z = true;
+|                            break;
+|                        }
+@ 532 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 1
+|                        boolean zHit;
+@ 533 35 3369011749c2befb35b19f7f6cb356ebc91a41c2e132a28a53c73d4e741de9f8 1
+|                            zHit = true;
+@ 585 98 7b9737abee2e259e19d78048f5cd01d9d62c42d39c219a7ae5bacc6a70d6d60d 8
+|                                zHit = (i20 >= 0 || i18 < 0) && (i20 < 0 || i18 >= 0) && (i21 >= 0 || i19 < 0) && (i21 < 0 || i19 >= 0);
+|                            } else {
+|                                zHit = (i8 == i10 || (0 == (MapRenderer.thingFlags[thingIndex] & 50331648) && ((i8 >= MapRenderer.thingData[MapRenderer.thingX + thingIndex] || i10 >= MapRenderer.thingData[MapRenderer.thingX + thingIndex]) && (i8 <= MapRenderer.thingData[MapRenderer.thingX + thingIndex] || i10 <= MapRenderer.thingData[MapRenderer.thingX + thingIndex])))) && (i9 == i11 || (0 == (MapRenderer.thingFlags[thingIndex] & 201326592) && ((i9 >= MapRenderer.thingData[MapRenderer.thingY + thingIndex] || i11 >= MapRenderer.thingData[MapRenderer.thingY + thingIndex]) && (i9 <= MapRenderer.thingData[MapRenderer.thingY + thingIndex] || i11 <= MapRenderer.thingData[MapRenderer.thingY + thingIndex]))));
+|                            }
+|                        }
+|                        if (zHit) {
+|                            if (z || entity3.definition.entityClass == 0) {
+|                                if (entity3.definition.entityClass == 0) {
+@ 699 1 2f7e7f5d34e5292279655be5d45fd60bac5edad33a471dea8b460edd4eea3fd6 1
+|                                    int i15 = i14;
+@ 701 1 7d81243c8b353eafbb41d09853590ac309679a291e14895a0d4e52aacea9d274 1
+|                                    iArr[i15] = ((traceStopX - i8) * (traceStopX - i8)) + ((traceStopY - i9) * (traceStopY - i9));
+@ 705 1 0565aba5d249a4bf008f4b7b43f039897f314fed32e76dd309c1d177119ca62b 1
+|                                    int i16 = i14;
+@ 707 1 e0b8855c7b11ca4b8a04851f53b81fa362868007a25e2e02952a6c8fce513dce 1
+|                                    iArr[i16] = entity3.squaredDistanceTo(i8, i9);
+@ 709 11 c95b03a23580e92db7221f0674435d4a8bccf6759a66a76483c0bc392f8a1070 7
+|                            }
+|                            // original bytecode (offsets 945 to 998): the entity is added unless gameState is 20 and it is class 7 subtype 4
+|                            if (MainCanvas.gameState != 20 || (MainCanvas.gameState == 20 && (entity3.definition.entityClass != 7 || entity3.definition.subtype != 4))) {
+|                                Entity[] entityArr = traceHits;
+|                                int i17 = traceHitCount;
+|                                traceHitCount = i17 + 1;
+|                                entityArr[i17] = entity3;
+@ 1126 1 b920299b38dedc630939bc35e7e87bddad7439545f37145d63d6e1b683370336 1
+|                if (0 == (entity2.flags & 16842752 /* 0x1010000: removed or dead */) || 0 != (monsterState2.flags & 144) || i5 >= i4 / 2 || App.randomByte() > 100 || entity2.definition.subtype == 8 || entity2.definition.subtype == 2 || findEntityAt(monsterState2.worldX, monsterState2.worldY, 64943) != null) {
+@ 1486 1 f368ebe7ab63c42dbd02540cfc7833e7a34dd74473432a5561d7d566f7fb0f32 1
+|        if (i == ScriptThread.EV_OPENLINE && (MapRenderer.wallFlags[i2] & 4194304) != 0) {
+@ 1489 1 cb5f263369a00c93f6d81171cfd89fd477d81c9884b52bce65c3c8337a33a974 1
+|        if (i == ScriptThread.EV_CLOSELINE && (MapRenderer.wallFlags[i2] & 4194304) == 0) {
+@ 1505 1 a7d43b57e9d7052bd4f12d793986c1dd4d98e1cc184e2f33e961c7aed5bd8192 1
+|        if (i == ScriptThread.EV_OPENLINE) {
+@ 1527 1 beed449acfd76e2b46551da32fce9d8b16ebe7c140a59570c20beec50ea67288 1
+|            if (i == ScriptThread.EV_OPENLINE) {
+@ 1570 1 b1609ac2b5494290b86d336951925a16ddbdc7408a1f028749e9f160289a7be5 1
+|            if (i == ScriptThread.EV_CLOSELINE) {
+@ 1825 1 e4f3a38649c1696298cac824be1cc70beeb2fe0f30b80549defa996ba1f295cd 0
+@ 1954 1 54a8ad3d95184a62b13dfbe4758f01f014e3d54413bdb4f3fbbf0327ac6890b7 1
+|            App.fatalError((Throwable) e, 49);
+@ 1970 1 96a3c0e99ed76e89e8f190066b9c3e5b854f4a9fb3292f7ca3feddde1da1a8c2 0
+@ 1974 1 67001b14c5acb3389fb09ae9beac21433c7f0a402695814a9dc14764fb2be787 0
+@ 2098 1 ec9f4e8b6ae444e4bbd77169d0233bf55b4c9638680670300111388cc2f336b2 1
+|            App.fatalError((Throwable) e, 33);
+@ 2126 1 4531ad48e7ec2afd31b291759651e712367f155a0155d94d167492daaf30975d 1
+|            App.fatalError((Throwable) e, 43);
+@ 2130 1 50264dec4b803318d5583b77fbedf3f7d9f47e217823413c4a21115827a86e2d 0
+@ 2134 1 67001b14c5acb3389fb09ae9beac21433c7f0a402695814a9dc14764fb2be787 0
+@ 2163 1 913735a487e837956234a32991641b81607916c77f945c71aea063458129d133 1
+|            App.fatalError((Throwable) e, 28);
+@ 2167 1 e16985cbeafa2224cf3b014ab85b41d91384fc6b53d96d377e794693cc794850 0
+@ 2177 2 80f2cc9191b226058bf2b861c05e6ef60fd15a183d4008bc42add6ecd64443a1 1
+|        if (!hasSaveGame()) {
+@ 2222 1 93d75754b4569336ef8d8700769fbe1ebb1cf2aea74930b58fd7526ae5395c1c 1
+|            App.fatalError((Throwable) e, 48);
+@ 2226 1 ccb3098191490a2f22df45ec56b1fe77031a0e8e5b3f02001fda28af98d0345d 0
+@ 2230 1 2d727c3cc63fde90b19516d80d9e17f03f16289f0e53c1edcbc8b4d4c3bf5c84 0
+@ 2247 2 43d99db2e5d8417c1682d95f40ae14b03fcf5979f1e49499fc16e697cb17586b 1
+|                Util.writeSave(new StringBuffer().append("SDBWORLD").append(MainCanvas.currentLevel - 1).toString(), byteArray2);
+@ 2251 1 5b8e4b8df1bffe831c26a9e62827efb60b802f64a52bb73e244bd508638beb76 1
+|            App.fatalError((Throwable) e, 47);
+@ 2255 1 b1afbf7468bd85574cb088743ea615547c8087eac713ba0b72f9728e37c39e22 0
+@ 2259 1 e69e692fae00ec08cb31aa22ba4f52c291f48cee8190ef6580d486e12ed020aa 0
+@ 2267 2 977b0234835d9c6fa6c172da82aa0156c424a16a16c0b17eff10832036d7aa5e 1
+|            return Player.save(dataOutputStream);
+@ 2270 1 fddc56f3ca360c4464ac55179ae284f553738a6beffd8b09a90f0b733da093bc 1
+|            App.fatalError((Throwable) e, 46);
+@ 2275 1 c400eaa748a3630681b26da5e492539f091c404108db81cc6b96c690c26dac14 0
+@ 2279 1 3e95197718b6a30e30a007587fe8c65b8fd4e67cadacc37969c0b6dd2a9618de 0
+@ 2293 2 ac958f76aae3cfdbdff9932975214f054bcd1a52bfa38ae03fda0ef064312fca 1
+|            return Player.load(dataInputStream);
+@ 2296 1 e3aace4e3d35dfeffdfdf2cd7721e4beeb7f4ff7ffae4f8fc080eed65ded71bb 1
+|            App.fatalError((Throwable) e, 31);
+@ 2301 6 273d31d73efb516c693035e152ad079f1beaa5a05e1b7e97f2c2cfb885dd6626 0
+@ 2310 11 71a36f24099c7924348f25495f5cc53a02c3489f88e5508e0990b6287f08110b 4
+|        try {
+|            if (i == 1) {
+|                if (!readPlayerRecord(Util.openSave("SDFPLAYER"))) {
+|                    return false;
+@ 2322 13 34da4f7125e946ece451be0390b909f4357fac3da9783a18b70fd9fb4c107087 1
+|            } else if (i == 2 && !readPlayerRecord(Util.openSave("SDBPLAYER"))) {
+@ 2337 2 93eea0bdb89117cc571c54a06bc051462827f7a2f024402fca47b4d1b4ba51b1 0
+@ 2340 1 2199b9441856f485c4c1e8ae7753752b661a81d2483d9c483e2bcd4d5f59a9a5 1
+|            App.fatalError((Throwable) e, 32);
+@ 2344 1 092b956029d2d0b53261294538e16cade9b893c4ad192298ec23cdae9fb8095c 1
+|        if (MainCanvas.cameraX != 0 && MainCanvas.cameraY != 0) {
+@ 2371 1 880d3d3c5322739f02d9d018777b067ff8c7f7a082839cce4ecd1ddedd7990f9 0
+@ 2849 9 60c6179efc1c3d46f56231c71fd09ee8f1c2216924aa7b7dabf6801a41c12d69 0
+@ 2861 6 0905553437b39d8b295b3ac0e01fae4fefcaac1f0b27b8a2c2fdcbec9d76eee9 0
+@ 2874 2 552afebfa02de8e84f38253158c2b8429c64b05a85687d82d721ccba45bdcbf9 3
+|                    return;
+|                }
+|                if (i == 2) {
+@ 2878 1 5a8b537e8aa19da45b65c0dd1beea3d9021b486d5d9dc950ab2cfbfa57e9ff80 1
+|                        if (entity2.definition != null && entity2.definition.entityClass == 2 && 0 != (entity2.monsterState.flags & 128) && 0 == (entity2.flags & 16842752 /* 0x1010000: removed or dead */)) {
+@ 2882 7 e78c761ff5f23c17afe99fa5a93af39814feb07ed5ce966c163d54b779a14352 30
+|                    return;
+|                }
+|                if (i != 1) {
+|                    return;
+|                }
+|                if (levelScriptState[3] > 0) {
+|                    int[] iArr = levelScriptState;
+|                    iArr[3] = iArr[3] - 1;
+|                    if (levelScriptState[3] == 0) {
+|                        levelScriptState[2] = 3 + (App.randomInt() % 5);
+|                        return;
+|                    }
+|                    return;
+|                }
+|                if (App.randomInt() % 100 > i2 || levelScriptState[0] >= 3) {
+|                    return;
+|                }
+|                Entity entity = sleepingRingHead;
+|                if (entity == null) {
+|                    return;
+|                }
+|                int thingIndex = 0;
+|                Entity[] entityArr = new Entity[4];
+|                int i5 = 0;
+|                do {
+|                    Entity entity3 = entity.monsterState.ringNext;
+|                    thingIndex = entity.getThingIndex();
+|                    if (0 != (MapRenderer.thingFlags[thingIndex] & 65536) && (entity.monsterState.flags & 16384) == 0 && 0 != (entity.monsterState.flags & 128)) {
+|                        if (i5 == 4) {
+|                            break;
+@ 2890 84 eef6bb7b52145ee23bc3b99074a61611eb3740b3e367a20ce5d01a189aaecf1c 3
+|                        int i6 = i5;
+|                        i5++;
+|                        entityArr[i6] = entity;
+@ 2975 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 4
+|                    entity = entity3;
+|                } while (entity != sleepingRingHead);
+|                if (i5 == 0) {
+|                    return;
+@ 2976 1 29bfe7883914e0da29e92fe1ca1e0e4b1017d3f2cfd776112876160e04882a17 33
+|                int[] iArr2 = levelScriptState;
+|                iArr2[2] = iArr2[2] - 1;
+|                if (levelScriptState[2] == 0) {
+|                    levelScriptState[3] = 8 + (App.randomInt() % 5);
+|                }
+|                byte[] bArr = {1, 22, 13, 24};
+|                boolean[] zArr = new boolean[2];
+|                zArr[0] = false;
+|                zArr[1] = false;
+|                for (int i3 = 0; i3 < 2; i3++) {
+|                    if (findEntityAt(32 + (bArr[i3 * 2] << 6), 32 + (bArr[(i3 * 2) + 1] << 6), 64943) == null) {
+|                        zArr[i3] = true;
+|                    }
+|                }
+|                int iRandomInt;
+|                if (zArr[0] && zArr[1]) {
+|                    iRandomInt = App.randomInt() & 1;
+|                } else if (zArr[0]) {
+|                    iRandomInt = 0;
+|                } else if (zArr[1]) {
+|                    iRandomInt = 1;
+|                } else {
+|                    return;
+|                }
+|                Entity entity5 = entityArr[App.randomInt() % i5];
+|                entity5.reviveAt(32 + (bArr[iRandomInt * 2] << 6), 32 + (bArr[(iRandomInt * 2) + 1] << 6), 32);
+|                addToAwakeRing(entity5, false, false);
+|                int[] iArr3 = levelScriptState;
+|                iArr3[0] = iArr3[0] + 1;
+|                spawnEffect(192, (int) MapRenderer.thingData[MapRenderer.thingX + thingIndex], (int) MapRenderer.thingData[MapRenderer.thingY + thingIndex], (int) MapRenderer.thingData[MapRenderer.thingZ + thingIndex]);
+|                return;
+|            default:
+|                return;
+@ 3477 1 f3ac82d22348e9652eefc29a659326798db9aa7a581cf4214f53f31aec6632cb 1
+|            App.fatalError((Throwable) e, 22);
+@ 3481 1 af63a32279a551817296c3545a7de32a01154d8241628a5ebe6ff681d3c85fd4 0
+@ 3485 1 3fd3a5648802529f0a890b2f64b6c2094bc36289262db434789b2dd3988a6b8e 0
+@ 3494 2 8bffd97eb72233e66123c28b6e0eacbf3660853e81b28837387801e2e3f6890c 1
+|                if (i2 >= MapRenderer.dynamicLineCount) {
+@ 3520 1 2a8b771e3d0d86cf8ec7eeda6afb74b61cd03544208a3c0d2d67c3b0034c4f10 1
+|            App.fatalError((Throwable) e, 45);
+@ 3562 2 86442ea4160055aec7b59949a2b4dc4741ef2cfdd15efbb0645df831615f540e 0
+@ 3567 1 3fd3a5648802529f0a890b2f64b6c2094bc36289262db434789b2dd3988a6b8e 0
+@ 3572 2 6f9b38b399b88177506ce17476baa0fb0b2ac9a606074fb20bc5cfda0837f3e3 1
+|                entities[s2 & 255].load(dataInputStream, s2);
+@ 3576 1 9a5d303d011d52495384736ec833b3023484eec6bd090b560cb1b052ae7ada00 1
+|            App.fatalError((Throwable) e, 19);
+@ 3580 2 d168b412fa8bb427c95e28b360614ef60a2e6a94c8eed5a363c8f5bade215964 0
+@ 3585 1 3fd3a5648802529f0a890b2f64b6c2094bc36289262db434789b2dd3988a6b8e 0
+@ 3600 1 0bf34ef4fe1e2440d3c5240dc337764a40c50242e8799daf4c77c077429f0fdd 1
+|                Entity entity = entities[s3 & 255];
+@ 3602 1 86bf33c0c2f55a762a0b4c358f98dcec4721c9d9651e82066d731cd2122a7fc8 1
+|                entity.save(dataOutputStream, s3);
+@ 3605 1 171744ce84702568507efe39b2e9739d6b0dbae36029def5b4276baf6f966468 1
+|            App.fatalError((Throwable) e, 44);
+@ 3688 2 48317605fe9689357323ffe82ff9b31b0ac05390dd90bbeef9f6a552cc8ed2ff 0
